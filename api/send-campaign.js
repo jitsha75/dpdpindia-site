@@ -2,8 +2,8 @@ import { getSupabaseAdmin } from './_lib/supabase.js';
 import { sendIssueEmail } from './_lib/email.js';
 
 const SITE_URL = process.env.SITE_URL || 'https://www.dpdpindia.in';
-const BATCH_SIZE = 50; // stay comfortably under Resend's per-request/rate limits
-const BATCH_DELAY_MS = 1200;
+const BATCH_SIZE = 5; // Resend allows 10 requests per second; keep each burst well under that
+const BATCH_DELAY_MS = 1100;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
-  const { issueTitle, issueUrl, issueDeck, dryRun } = req.body || {};
+  const { issueTitle, issueUrl, issueDeck, dryRun, onlyEmails } = req.body || {};
   if (!issueTitle || !issueUrl) {
     return res.status(400).json({ error: 'issueTitle and issueUrl are required.' });
   }
@@ -59,6 +59,14 @@ export default async function handler(req, res) {
       subscribers.push(...data);
       if (data.length < PAGE) break;
       from += PAGE;
+    }
+
+    // Optional: restrict to specific confirmed subscribers (used to retry failed sends without duplicating).
+    if (Array.isArray(onlyEmails) && onlyEmails.length) {
+      const wanted = new Set(onlyEmails.map((e) => String(e).toLowerCase()));
+      for (let k = subscribers.length - 1; k >= 0; k--) {
+        if (!wanted.has(String(subscribers[k].email).toLowerCase())) subscribers.splice(k, 1);
+      }
     }
 
     if (dryRun) {
