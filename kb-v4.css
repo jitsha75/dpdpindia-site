@@ -14,17 +14,19 @@
 
 /* ---------- Tokens ---------- */
 html:not([data-theme="dark"]) body.kb4 {
-  --k-bg: #FFFFFF;
-  --k-panel: #F6F7F9;
-  --k-panel-2: #EEF1F5;
+  --k-bg: #FDFAF5;            /* homepage --cream */
+  --k-panel: #F8F4EC;         /* homepage --parchment */
+  --k-panel-2: #F2EDE2;       /* homepage --paper */
   --k-navy: #1B2B3A;          /* headings, primary */
   --k-navy-2: #1B3A6B;        /* secondary navy, links on hover */
-  --k-text: #2F3A45;          /* body text, 10.9:1 on white */
-  --k-muted: #5B6672;         /* meta text, 5.9:1 on white */
-  --k-rule: #E3E6EA;
-  --k-rule-strong: #CBD2DA;
-  --k-accent: #B35F08;        /* saffron, darkened for 4.6:1 on white */
-  --k-accent-soft: #FFF6EC;
+  --k-text: #1A1610;          /* homepage --ink */
+  --k-slate: #2D3D4E;         /* homepage --slate, decks */
+  --k-muted: #6B655A;         /* homepage --mist, darkened slightly for AA */
+  --k-rule: rgba(26,22,16,0.12);
+  --k-rule-strong: rgba(212,118,10,0.25);
+  --k-accent: #D4760A;        /* homepage --saffron (decorative, large text, borders) */
+  --k-accent-text: #A85A06;   /* saffron for small text, AA on cream */
+  --k-accent-soft: #FFF8EC;
   --k-ok: #1A6B3A; --k-ok-soft: #EDF7F0;
   --k-warn: #8A5A00; --k-warn-soft: #FFF6E0;
   --k-risk: #B3261E; --k-risk-soft: #FDEEEC;
@@ -34,30 +36,30 @@ html:not([data-theme="dark"]) body.kb4 {
   --k-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Remap every legacy template's variables onto the system */
-  --cream: #FFFFFF; --parchment: #F6F7F9; --paper: #F6F7F9; --white: #FFFFFF;
-  --ink: #1B2B3A; --prussian: #1B2B3A; --slate: #2F3A45; --mist: #5B6672;
-  --saffron: #B35F08; --saffron-lt: #D4760A; --ochre: #8A5A00;
+  --cream: #FDFAF5; --parchment: #F8F4EC; --paper: #F2EDE2; --white: #FDFAF5;
+  --ink: #1A1610; --prussian: #1B2B3A; --slate: #2D3D4E; --mist: #6B655A;
+  --saffron: #D4760A; --saffron-lt: #F0A840; --ochre: #B8862C;
   --chakra-blue: #1B3A6B; --indigo: #1B3A6B;
-  --rule: #E3E6EA; --rule-gold: #E3E6EA;
+  --rule: rgba(26,22,16,0.12); --rule-gold: rgba(212,118,10,0.25);
   --navy: #1B2B3A; --navy2: #1B3A6B; --navy3: #2F3A45;
   --blue: #1B3A6B; --blue-light: #1B3A6B; --blue-lt: #EEF1F5;
-  --amber: #B35F08; --amber-light: #B35F08;
+  --amber: #D4760A; --amber-light: #D4760A;
   --teal: #1B3A6B; --teal-light: #1B3A6B; --purple: #1B3A6B;
   --coral: #B3261E; --red: #B3261E; --danger: #B3261E; --green: #1A6B3A;
-  --surface: #FFFFFF; --surface2: #F6F7F9; --surface3: #EEF1F5;
-  --text: #1B2B3A; --text2: #2F3A45; --text3: #5B6672;
-  --border: #E3E6EA; --border2: #CBD2DA;
-  --ai: #1B3A6B; --ai-lt: #1B3A6B; --ai-dim: #EEF1F5; --ai-rule: #CBD2DA;
+  --surface: #FDFAF5; --surface2: #F8F4EC; --surface3: #F2EDE2;
+  --text: #1A1610; --text2: #2D3D4E; --text3: #6B655A;
+  --border: rgba(26,22,16,0.12); --border2: rgba(26,22,16,0.2);
+  --ai: #D4760A; --ai-lt: #A85A06; --ai-dim: #F2EDE2; --ai-rule: rgba(26,22,16,0.12);
   --font-body: 'Source Serif 4', Georgia, serif;
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-mono: 'DM Sans', system-ui, sans-serif;
-  --shadow: none; --shadow-sm: none; --shadow-md: 0 1px 3px rgba(27,43,58,0.08);
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow: 0 2px 12px rgba(26,22,16,0.06); --shadow-sm: 0 2px 12px rgba(26,22,16,0.06); --shadow-md: 0 8px 40px rgba(26,22,16,0.10);
 
   background: var(--k-bg) !important;
   color: var(--k-text);
   font-family: var(--k-serif);
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -69,12 +71,11 @@ html:not([data-theme="dark"]) body.kb4 :focus-visible { outline: 3px solid var(-
 @media (prefers-reduced-motion: reduce) { body.kb4 * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* ---------- Site chrome: masthead + nav stay as on the front page ---------- */
-html:not([data-theme="dark"]) body.kb4 .nv3-nav { background: #FFFFFF; }
+html:not([data-theme="dark"]) body.kb4 .nv3-nav { background: #FDFAF5; }
 
 /* ---------- Page headers: every legacy hero becomes one light header ---------- */
 html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .pillar-hero, .page-hero, .cs-hero, .case-hero, .ai-page-hero, .ai-section-hero, .chakra-hero, .blog-hero, .psu-hero) {
-  background: var(--k-bg) !important;
-  background-image: none !important;
+  background: linear-gradient(180deg, #FDFAF5 0%, #F2EDE2 100%) !important;
   color: var(--k-text) !important;
   border-bottom: 1px solid var(--k-rule) !important;
   box-shadow: none !important;
@@ -85,21 +86,21 @@ html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .head
 html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .page-hero, .ai-page-hero, .blog-hero)::after { display: none !important; }
 html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .page-hero, .ai-page-hero, .blog-hero) :is(h1, .page-title, .kb-hero-title, .hero-title) {
   font-family: var(--k-display) !important;
-  font-weight: 700 !important;
-  color: var(--k-navy) !important;
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem) !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.01em !important;
+  font-weight: 900 !important;
+  color: var(--k-text) !important;
+  font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
   max-width: 24ch;
   text-wrap: balance;
 }
-html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .page-hero, .blog-hero) :is(h1, .page-title, .hero-title) :is(em, span, i) { color: inherit !important; font-style: normal !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .page-hero, .blog-hero) :is(h1, .page-title, .hero-title) :is(em, span, i) { color: var(--k-accent) !important; font-style: italic !important; font-weight: 400 !important; }
 html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .page-hero, .blog-hero) :is(p, .header-deck, .header-sub, .page-deck, .hero-deck, .kb-hero-deck, .ai-hero-deck) {
-  color: var(--k-text) !important;
+  color: var(--k-slate) !important;
   font-family: var(--k-serif) !important;
-  font-size: 1.08rem !important;
-  font-weight: 400 !important;
-  line-height: 1.6 !important;
+  font-size: 1.05rem !important;
+  font-weight: 300 !important;
+  line-height: 1.55 !important;
   max-width: 68ch;
 }
 /* breadcrumbs */
@@ -108,14 +109,14 @@ html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) a { color: var(-
 html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) :is(.cur, span:last-child) { color: var(--k-text) !important; }
 /* header badges / pills become quiet status tags */
 html:not([data-theme="dark"]) body.kb4 :is(.header-badge, .meta-pill, .hero-badge, .page-kicker, .kb-hero-kicker, .ai-hero-badge) {
-  background: var(--k-panel) !important; border: 1px solid var(--k-rule) !important; color: var(--k-muted) !important;
-  font-family: var(--k-ui) !important; font-size: 0.8rem !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 500 !important;
-  border-radius: 4px !important; padding: 0.3rem 0.6rem !important;
+  background: transparent !important; border: 0 !important; color: var(--k-accent-text) !important;
+  font-family: var(--k-mono) !important; font-size: 0.65rem !important; letter-spacing: 0.22em !important; text-transform: uppercase !important; font-weight: 500 !important;
+  border-radius: 0 !important; padding: 0 !important;
 }
 html:not([data-theme="dark"]) body.kb4 :is(.header-badge .dot, .page-kicker-line) { background: var(--k-accent) !important; }
 /* facts row */
 html:not([data-theme="dark"]) body.kb4 :is(.header-meta) { border-top: 1px solid var(--k-rule) !important; }
-html:not([data-theme="dark"]) body.kb4 :is(.meta-label) { font-family: var(--k-ui) !important; color: var(--k-muted) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 0.78rem !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.meta-label) { font-family: var(--k-mono) !important; color: var(--k-muted) !important; letter-spacing: 0.15em !important; text-transform: uppercase !important; font-size: 0.6rem !important; }
 html:not([data-theme="dark"]) body.kb4 :is(.meta-value) { font-family: var(--k-ui) !important; color: var(--k-navy) !important; font-weight: 600 !important; font-size: 0.9rem !important; }
 
 /* ---------- Reading content ---------- */
@@ -131,17 +132,17 @@ html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, 
 html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout) :is(h3, h4) {
   font-family: var(--k-ui) !important; color: var(--k-navy) !important; font-weight: 700 !important; letter-spacing: 0 !important;
 }
-html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout) :is(h2, h3) :is(em, i) { color: inherit !important; }
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout) :is(h2, h3) :is(em, i) { color: var(--k-accent) !important; font-weight: 400 !important; font-style: italic !important; }
 html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout, .page-wrap) a:not([class]) {
-  color: var(--k-navy-2); text-decoration: underline; text-decoration-color: rgba(179,95,8,0.55); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  color: var(--k-navy); text-decoration: underline; text-decoration-color: rgba(212,118,10,0.45); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
 }
-html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout, .page-wrap) a:not([class]):hover { color: var(--k-accent); text-decoration-color: currentColor; }
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout, .page-wrap) a:not([class]):hover { color: var(--k-accent-text); text-decoration-color: currentColor; }
 html:not([data-theme="dark"]) body.kb4 :is(strong, b) { color: var(--k-navy); }
 
 /* Kickers / eyebrow labels: small sentence-case UI labels in accent */
 html:not([data-theme="dark"]) body.kb4 :is(.section-kicker, .section-label, .hub-section-label, .kb-section-num, .g-section-label, .label, .kicker) {
-  font-family: var(--k-ui) !important; text-transform: none !important; letter-spacing: 0 !important;
-  font-size: 0.85rem !important; font-weight: 600 !important; color: var(--k-accent) !important; background: transparent !important;
+  font-family: var(--k-mono) !important; text-transform: uppercase !important; letter-spacing: 0.2em !important;
+  font-size: 0.62rem !important; font-weight: 500 !important; color: var(--k-accent-text) !important; background: transparent !important;
 }
 html:not([data-theme="dark"]) body.kb4 :is(.section-kicker, .section-label)::before { background: var(--k-accent) !important; }
 
@@ -164,13 +165,13 @@ html:not([data-theme="dark"]) body.kb4 :is(.toc-list a, .sidebar-nav a, .sidebar
   font-family: var(--k-ui) !important; font-size: 0.88rem !important; color: var(--k-text) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
 html:not([data-theme="dark"]) body.kb4 :is(.toc-list a, .sidebar-nav a, .sidebar-links a, .sb-item, .sb-link):hover,
-html:not([data-theme="dark"]) body.kb4 :is(.sb-item.active, .sidebar-links .active, .toc-list a.active, .sidebar-nav a.active) { color: var(--k-accent) !important; background: var(--k-accent-soft) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.sb-item.active, .sidebar-links .active, .toc-list a.active, .sidebar-nav a.active) { color: var(--k-accent-text) !important; background: var(--k-accent-soft) !important; }
 
 /* ---------- Tables ---------- */
 html:not([data-theme="dark"]) body.kb4 table { border-collapse: collapse; box-shadow: none !important; border-radius: 0 !important; }
 html:not([data-theme="dark"]) body.kb4 table th {
-  background: var(--k-navy) !important; color: #FFFFFF !important;
-  font-family: var(--k-ui) !important; font-size: 0.85rem !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important;
+  background: var(--k-navy) !important; color: #FDFAF5 !important;
+  font-family: var(--k-mono) !important; font-size: 0.62rem !important; font-weight: 500 !important; letter-spacing: 0.12em !important; text-transform: uppercase !important;
 }
 html:not([data-theme="dark"]) body.kb4 table td { font-family: var(--k-ui); font-size: 0.95rem; color: var(--k-text) !important; background: var(--k-bg) !important; border-color: var(--k-rule) !important; line-height: 1.55; }
 html:not([data-theme="dark"]) body.kb4 table tbody tr:nth-child(even) td { background: var(--k-panel) !important; }
@@ -188,9 +189,9 @@ html:not([data-theme="dark"]) body.kb4 :is(.callout-title) { font-family: var(--
 
 /* ---------- Cards and tiles: flat, bordered, no shadow ---------- */
 html:not([data-theme="dark"]) body.kb4 :is(.kb-card, .rb-card, .india-card, .reg-card, .sector-card, .topic-card, .tile, .insight-card, .sidebar-card, .part-block, .split-left, .split-right, .qr-badge, .pillar-card, .blog-card, .article-card, .case-card, .timeline-card, .feature-card, .card) {
-  box-shadow: none !important; border-radius: 6px !important;
+  border-radius: 8px !important;
 }
-html:not([data-theme="dark"]) body.kb4 :is(.kb-card, .rb-card, .tile, .insight-card, .blog-card, .article-card, .case-card, .card):hover { transform: none !important; border-color: var(--k-accent) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.kb-card, .rb-card, .tile, .insight-card, .blog-card, .article-card, .case-card, .card):hover { box-shadow: 0 2px 12px rgba(26,22,16,0.06) !important; border-color: rgba(212,118,10,0.25) !important; }
 html:not([data-theme="dark"]) body.kb4 .qr-badge { background: var(--k-panel) !important; border: 1px solid var(--k-rule) !important; }
 html:not([data-theme="dark"]) body.kb4 .qr-badge :is(.qr-badge-label) { color: var(--k-muted) !important; font-family: var(--k-ui) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.75rem !important; }
 html:not([data-theme="dark"]) body.kb4 .qr-badge :is(.qr-badge-val) { color: var(--k-navy) !important; font-family: var(--k-ui) !important; }
@@ -209,7 +210,7 @@ html:not([data-theme="dark"]) body.kb4 .k-lit.k-lit-page { background: var(--k-b
 html:not([data-theme="dark"]) body.kb4 .k-lit::before, html:not([data-theme="dark"]) body.kb4 .k-lit::after { opacity: 0 !important; }
 html:not([data-theme="dark"]) body.kb4 .k-ink { color: var(--k-text) !important; }
 html:not([data-theme="dark"]) body.kb4 .k-ink-head { color: var(--k-navy) !important; }
-html:not([data-theme="dark"]) body.kb4 .k-ink-accent { color: var(--k-accent) !important; }
+html:not([data-theme="dark"]) body.kb4 .k-ink-accent { color: var(--k-accent-text) !important; }
 html:not([data-theme="dark"]) body.kb4 .k-rule-fix { border-color: var(--k-rule) !important; }
 
 /* ---------- Footer stays dark, as on the front page ---------- */

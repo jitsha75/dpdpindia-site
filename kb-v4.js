@@ -96,10 +96,10 @@
       });
       var b = rgb(st.backgroundColor);
       if (b && b.a > 0.05 && offBrand(b)) {
-        el.style.setProperty('background-color', (b.a < 0.5 || lum(b) > 0.45) ? '#F6F7F9' : '#1B3A6B', 'important');
+        el.style.setProperty('background-color', (b.a < 0.5 || lum(b) > 0.45) ? '#F2EDE2' : '#1B2B3A', 'important');
       }
       var f = rgb(st.color);
-      if (f && offBrand(f) && hasText(el)) el.style.setProperty('color', '#1B3A6B', 'important');
+      if (f && offBrand(f) && hasText(el)) el.style.setProperty('color', '#1B2B3A', 'important');
     }
 
     /* 3. Fix text that now fails contrast */
