@@ -6,7 +6,7 @@
    Runs only in light mode; the site's dark-mode toggle is untouched. */
 (function () {
   'use strict';
-  var SKIP = 'nav, .nv3-nav, .nv3-masthead, .nv3-mm, .masthead, footer, .footer, .site-footer, .g-search-overlay, [data-k-keep]';
+  var SKIP = '.sx-masthead, .sx-nav, .sx-mm, .sx-footer, nav, .nv3-nav, .nv3-masthead, .nv3-mm, .masthead, footer, .footer, .site-footer, .g-search-overlay, [data-k-keep]';
 
   function rgb(str) {
     var m = str && str.match(/rgba?\(([^)]+)\)/);
@@ -123,7 +123,7 @@
   }
 
   function skipLink() {
-    if (document.querySelector('.k-skip')) return;
+    if (document.querySelector('.k-skip, .sx-skip')) return;
     var target = document.querySelector('main, [role="main"], article, .article-body, .ai-main, .main, .page-wrap, .layout');
     if (!target) return;
     if (!target.id) target.id = 'k-main';
