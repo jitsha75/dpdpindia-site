@@ -19,22 +19,10 @@
   }
 
   function initDarkMode() {
-    // Inject toggle button
-    const btn = document.createElement('button');
-    btn.id = 'g-dark-toggle';
-    btn.title = 'Toggle dark / light mode';
-    btn.setAttribute('aria-label', 'Toggle dark mode');
-    document.body.appendChild(btn);
-
-    // Detect saved preference or system preference
-    const saved = localStorage.getItem(DARK_KEY);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
-
-    btn.addEventListener('click', function () {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
+    // Dec 2026: the site uses one light design everywhere. Dark mode is retired,
+    // including the automatic switch that followed the visitor's system setting.
+    document.documentElement.setAttribute('data-theme', 'light');
+    try { localStorage.removeItem(DARK_KEY); } catch (e) {}
   }
 
   /* ─── 2. SEARCH ────────────────────────────────────────────────── */

@@ -233,3 +233,6 @@ html:not([data-theme="dark"]) body.kb4 [class*="callout"] [class*="callout"] {
 /* breadcrumbs wrap as a line, not as columns, on small screens */
 html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) { display: flex; flex-wrap: wrap; gap: 0.2rem 0.45rem; align-items: baseline; }
 html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) > * { flex: 0 0 auto; }
+
+/* the site is light-only */
+:root { color-scheme: light; }
