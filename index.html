@@ -382,7 +382,7 @@ html { font-size: 100%; }
           <div class="kb-col">
             <h4>AI &amp; Policy</h4>
             <a href="ai-hub.html">AI Intelligence Hub</a>
-            <a href="ai-india-rulebook.html">★ India AI Rulebook 2026</a>
+            <a href="ai-india-rulebook.html">India AI Rulebook 2026</a>
             <a href="ai-privacy.html">AI &amp; Privacy</a>
             <a href="ai-cybercrime.html">AI &amp; Cybercrime</a>
             <a href="ai-global-regs.html">Global AI Regs</a>
@@ -475,7 +475,7 @@ html { font-size: 100%; }
       <a href="cybercrime-remedy-guide.html" class="quick-chip"><span class="quick-chip-emoji">🚨</span> Report a Cyber Crime</a>
       <a href="for-businesses.html" class="quick-chip"><span class="quick-chip-emoji">✅</span> Check Compliance</a>
       <a href="dpdp-rights.html" class="quick-chip"><span class="quick-chip-emoji">⚖️</span> Know My Rights</a>
-      <a href="ai-india-rulebook.html" class="quick-chip"><span class="quick-chip-emoji">🤖</span> India AI Rulebook 2026</a>
+      <a href="ai-india-rulebook.html" class="quick-chip"><span class="quick-chip-emoji">⚖️</span> India AI Rulebook 2026</a>
       <a href="knowledge-base.html" class="quick-chip"><span class="quick-chip-emoji">📚</span> Browse Knowledge Base</a>
     </div>
   </div>
@@ -483,38 +483,39 @@ html { font-size: 100%; }
 
 <!-- ===== KB UPDATE PROMO (Dec 2026) ===== -->
 <style>
-.kbu{padding:1.6rem 0 0.4rem;}
+.kbu{background:var(--paper);border-top:1px solid var(--rule);padding:1.8rem 0 0;}
 .kbu-inner{max-width:var(--max);margin:0 auto;padding:0 1.5rem;}
-.kbu-box{background:var(--prussian);border-radius:12px;border-left:6px solid var(--saffron);padding:1.6rem 1.8rem;color:var(--cream);display:grid;grid-template-columns:1.05fr 2fr;gap:1.6rem;align-items:center;}
-.kbu-kicker{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--saffron-lt);margin-bottom:0.5rem;}
-.kbu-title{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;line-height:1.2;margin-bottom:0.6rem;color:var(--cream);}
-.kbu-title em{color:var(--saffron-lt);font-style:italic;font-weight:400;}
-.kbu-deck{font-size:0.95rem;line-height:1.6;color:rgba(248,244,236,0.75);margin-bottom:1rem;}
-.kbu-cta{display:inline-block;background:var(--saffron);color:#fff;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.9rem;padding:0.65rem 1.1rem;border-radius:6px;}
-.kbu-cta:hover{background:#b8630a;color:#fff;}
-.kbu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;}
-.kbu-card{display:block;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:0.9rem 1rem;color:var(--cream);transition:all 0.15s;}
-.kbu-card:hover{background:rgba(255,255,255,0.12);border-color:var(--saffron-lt);color:var(--cream);transform:translateY(-2px);}
-.kbu-card-tag{font-family:'JetBrains Mono',monospace;font-size:0.56rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--saffron-lt);margin-bottom:0.3rem;}
-.kbu-card-title{font-family:'Source Serif 4',serif;font-weight:600;font-size:1rem;line-height:1.3;margin-bottom:0.25rem;}
-.kbu-card-desc{font-family:'DM Sans',sans-serif;font-size:0.8rem;line-height:1.45;color:rgba(248,244,236,0.7);}
+.kbu-box{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--prussian);border-radius:8px;padding:1.6rem 1.8rem;display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start;}
+.kbu-date{font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--mist);margin-bottom:0.4rem;}
+.kbu-title{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:700;line-height:1.2;margin-bottom:0.6rem;color:var(--prussian);}
+.kbu-deck{font-size:0.95rem;line-height:1.6;color:var(--slate);margin-bottom:1.1rem;}
+.kbu-cta{display:inline-block;background:var(--prussian);color:#fff;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.9rem;padding:0.7rem 1.15rem;border-radius:6px;}
+.kbu-cta:hover,.kbu-cta:focus-visible{background:#B35F08;color:#fff;}
+.kbu-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule);}
+.kbu-item{display:block;padding:0.95rem 1rem 0.95rem 0;border-bottom:1px solid var(--rule);}
+.kbu-item:nth-child(odd){border-right:1px solid var(--rule);}
+.kbu-item:nth-child(even){padding-left:1rem;}
+.kbu-item b{display:block;font-family:'Source Serif 4',serif;font-weight:600;font-size:1.02rem;color:var(--prussian);margin-bottom:0.2rem;text-decoration:underline;text-decoration-color:rgba(179,95,8,0.5);text-underline-offset:3px;}
+.kbu-item:hover b{color:#B35F08;}
+.kbu-item span{display:block;font-family:'DM Sans',sans-serif;font-size:0.84rem;line-height:1.5;color:var(--slate);}
+.kbu a:focus-visible{outline:3px solid #B35F08;outline-offset:2px;}
 @media(max-width:900px){.kbu-box{grid-template-columns:1fr;}}
-@media(max-width:560px){.kbu-grid{grid-template-columns:1fr;}}
+@media(max-width:560px){.kbu-list{grid-template-columns:1fr;}.kbu-item:nth-child(odd){border-right:0;}.kbu-item:nth-child(even){padding-left:0;}}
 </style>
-<section class="kbu" aria-label="New in the Knowledge Base">
+<section class="kbu" aria-labelledby="kbu-title">
   <div class="kbu-inner">
     <div class="kbu-box">
       <div>
-        <div class="kbu-kicker">New in the Knowledge Base · 17 Dec 2026</div>
-        <h2 class="kbu-title">India's new <em>AI &amp; KYC rules</em>, explained</h2>
-        <p class="kbu-deck">RBI and CERT-In have both issued AI rules, and the KYC rulebook has changed. Our new guides explain what each instrument says, what is binding, and what to do next.</p>
-        <a href="knowledge-base.html#whats-new" class="kbu-cta">Explore the Knowledge Base →</a>
+        <div class="kbu-date">Added to the Knowledge Base on 17 December 2026</div>
+        <h2 class="kbu-title" id="kbu-title">New guides on India's AI and KYC rules</h2>
+        <p class="kbu-deck">RBI and CERT-In issued AI rules this quarter, and the KYC rules changed. Each guide says what the instrument requires, what is binding, and what to do next.</p>
+        <a href="knowledge-base.html#whats-new" class="kbu-cta">Open the Knowledge Base</a>
       </div>
-      <div class="kbu-grid">
-        <a href="ai-india-rulebook.html" class="kbu-card"><div class="kbu-card-tag">Tracker · All regulators</div><div class="kbu-card-title">India AI Rulebook 2026</div><div class="kbu-card-desc">Every AI rule by regulator, with its status.</div></a>
-        <a href="ai-rbi-financial-sector.html" class="kbu-card"><div class="kbu-card-tag">RBI · 3 &amp; 10 Dec 2026</div><div class="kbu-card-title">RBI's AI Rulebook</div><div class="kbu-card-desc">Model risk and responsible AI for banks, NBFCs and fintechs.</div></a>
-        <a href="itact-certin-ai.html" class="kbu-card"><div class="kbu-card-tag">CERT-In · Nov 2026</div><div class="kbu-card-title">CERT-In and AI</div><div class="kbu-card-desc">AI security audits, four risk tiers and the 12-hour Blueprint.</div></a>
-        <a href="kyc-legal-framework-2025.html" class="kbu-card"><div class="kbu-card-tag">RBI · SEBI · CERSAI</div><div class="kbu-card-title">KYC Rulebook after 2025</div><div class="kbu-card-desc">eKYC and CKYC side by side; CKYCRR 2.0 go-live status.</div></a>
+      <div class="kbu-list">
+        <a href="ai-india-rulebook.html" class="kbu-item"><b>India AI Rulebook 2026</b><span>Every AI rule from MeitY, RBI, CERT-In and SEBI, with its status.</span></a>
+        <a href="ai-rbi-financial-sector.html" class="kbu-item"><b>RBI's AI rules for finance</b><span>Model risk and responsible AI guidance for banks, NBFCs and fintechs.</span></a>
+        <a href="itact-certin-ai.html" class="kbu-item"><b>CERT-In and AI</b><span>AI security audits, four risk tiers and the 12-hour patching benchmark.</span></a>
+        <a href="kyc-legal-framework-2025.html" class="kbu-item"><b>KYC rules after 2025</b><span>eKYC and CKYC compared, and when CKYCRR 2.0 goes live.</span></a>
       </div>
     </div>
   </div>
@@ -698,15 +699,15 @@ html { font-size: 100%; }
     <div class="kb-band-grid">
       <a href="itact-kb.html" class="kb-band-tile">
         <div class="kb-band-tile-name">IT Act 2000</div>
-        <div class="kb-band-tile-meta">9 PAGES · NEW: CERT-IN &amp; AI</div>
+        <div class="kb-band-tile-meta">9 PAGES, INCL. CERT-IN AND AI</div>
       </a>
       <a href="ekyc-kb.html" class="kb-band-tile">
         <div class="kb-band-tile-name">Aadhaar, eKYC &amp; CKYC</div>
-        <div class="kb-band-tile-meta">11 PAGES · NEW: KYC RULEBOOK</div>
+        <div class="kb-band-tile-meta">11 PAGES, INCL. KYC RULES</div>
       </a>
       <a href="ai-hub.html" class="kb-band-tile">
         <div class="kb-band-tile-name">AI Intelligence</div>
-        <div class="kb-band-tile-meta">20 PAGES · NEW: AI RULEBOOK</div>
+        <div class="kb-band-tile-meta">20 PAGES, INCL. AI RULEBOOK</div>
       </a>
       <a href="case-tracker.html" class="kb-band-tile">
         <div class="kb-band-tile-name">Case Tracker</div>

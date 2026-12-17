@@ -230,8 +230,9 @@ html { font-size: 100%; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 </style>
+<link rel="stylesheet" href="kb-v4.css">
 </head>
-<body>
+<body class="kb4">
 
 <!-- SITE NAV -->
 <style>
@@ -327,7 +328,7 @@ html { font-size: 100%; }
             <a href="ekyc-vs-ckyc-comparison.html">eKYC vs CKYC</a></div>
           <div><h4>AI &amp; Policy</h4>
             <a href="ai-hub.html">AI Intelligence Hub</a>
-            <a href="ai-india-rulebook.html">★ India AI Rulebook 2026</a>
+            <a href="ai-india-rulebook.html">India AI Rulebook 2026</a>
             <a href="ai-privacy.html">AI &amp; Privacy</a>
             <a href="ai-cybercrime.html">AI &amp; Cybercrime</a>
             <a href="ai-global-regs.html">Global AI Regs</a></div>
@@ -410,7 +411,7 @@ html { font-size: 100%; }
       <span class="sep">/</span>
       <span class="cur">CKYC 2.0 Guide</span>
     </div>
-    <div class="header-badge"><span class="dot"></span>Updated 17 Dec 2026 · Go-live tentatively last week of Dec 2026 · CERSAI / RBI / SEBI / IRDAI</div>
+    <div class="header-badge"><span class="dot"></span>Updated 17 December 2026. Go-live tentatively in the last week of December 2026</div>
     <h1>CKYC 2.0 — The New <span>Central KYC Registry</span><br>Complete Workflow &amp; Regulatory Guide</h1>
     <p class="header-deck">CERSAI's Central KYC Registry is moving to a revamped architecture (CKYCRR 2.0), now tentatively due to go live in the last week of December 2026 after a pilot that began in August — real-time APIs, OTP-based per-download consent, AI facial de-duplication, and mobile-number search. This guide explains exactly how it works, how it differs from Aadhaar eKYC, and what it means for AUA/KUA and every Reporting Entity.</p>
     <div class="header-meta">
@@ -437,8 +438,8 @@ html { font-size: 100%; }
     </p>
 
     <section class="article-section" id="transition">
-      <div class="section-kicker">Status update · 17 December 2026</div>
-      <h2>CKYCRR 1.0 → 2.0: Where the Migration Actually Stands</h2>
+      <div class="section-kicker">Status update, 17 December 2026</div>
+      <h2>CKYCRR 1.0 to 2.0: where the migration stands</h2>
       <p>An earlier version of this guide said CKYCRR 2.0 went live on 1 August 2026. That was the planned date. CERSAI's own notices show that August marked the start of onboarding and pilot runs, not go-live, and the date has since moved twice. During the pilot, all live transactions stayed on CKYCRR 1.0.</p>
       <table class="comp-table">
         <thead><tr><th>Date</th><th class="ekyc" colspan="2">CERSAI / CKYCRR notice</th></tr></thead>
@@ -454,7 +455,7 @@ html { font-size: 100%; }
         <div class="callout-title">What this means for Reporting Entities</div>
         <p>Expect a window with no CKYC search, download or upload. Plan fallback onboarding (Aadhaar eKYC, V-CIP or OVD-based KYC) for that window, queue uploads within the 3-working-day rule, and clear pending 1.0 requests before the shutdown date. We will update this page when CERSAI confirms cut-over.</p>
       </div>
-      <p style="font-size:0.85em;">Sources: CERSAI notices as reported by TeamLease RegTech — <a href="https://teamleaseregtech.com/updates/article/58239/ckycrr-notified-regarding-the-ckycrr-2-0-go-live-preparedness-for-res/" target="_blank" rel="noopener">29 Jul 2026</a> · <a href="https://teamleaseregtech.com/updates/article/59313/ckycrr-issued-notification-on-readiness-for-go-live-of-central-kyc-rec" target="_blank" rel="noopener">3 Sep 2026</a> · <a href="https://teamleaseregtech.com/updates/article/60606/cersai-cut-off-dates-for-ckycrr-10-updates-and-registration-requests/" target="_blank" rel="noopener">12 Oct 2026</a> · <a href="https://teamleaseregtech.com/updates/article/62172/ckycrr-issued-a-notification-regarding-the-tentative-timeline-for-the-/" target="_blank" rel="noopener">12 Dec 2026</a> · <a href="https://www.billmart.com/blog/inside-ckycrr-2.0-search-consent-confidence-scores-and-the-new-api-architecture" target="_blank" rel="noopener">4 Aug 2026 onboarding notice (BillMart summary)</a>.</p>
+      <p style="font-size:0.85em;">Sources: CERSAI notices as reported by TeamLease RegTech: <a href="https://teamleaseregtech.com/updates/article/58239/ckycrr-notified-regarding-the-ckycrr-2-0-go-live-preparedness-for-res/" target="_blank" rel="noopener">29 Jul 2026</a> · <a href="https://teamleaseregtech.com/updates/article/59313/ckycrr-issued-notification-on-readiness-for-go-live-of-central-kyc-rec" target="_blank" rel="noopener">3 Sep 2026</a> · <a href="https://teamleaseregtech.com/updates/article/60606/cersai-cut-off-dates-for-ckycrr-10-updates-and-registration-requests/" target="_blank" rel="noopener">12 Oct 2026</a> · <a href="https://teamleaseregtech.com/updates/article/62172/ckycrr-issued-a-notification-regarding-the-tentative-timeline-for-the-/" target="_blank" rel="noopener">12 Dec 2026</a> · <a href="https://www.billmart.com/blog/inside-ckycrr-2.0-search-consent-confidence-scores-and-the-new-api-architecture" target="_blank" rel="noopener">4 Aug 2026 onboarding notice (BillMart summary)</a>.</p>
     </section>
 
     <section class="article-section" id="whats-new">
@@ -619,7 +620,7 @@ html { font-size: 100%; }
     <div class="sidebar-card">
       <div class="sidebar-card-title">Contents</div>
       <ul class="toc-list">
-        <li><a href="#transition">Status · 1.0 → 2.0 Transition</a></li>
+        <li><a href="#transition">Migration status</a></li>
         <li><a href="#whats-new">01 · What Changed</a></li>
         <li><a href="#architecture">02 · Institutional Architecture</a></li>
         <li><a href="#aua-kua-role">03 · Role of AUA/KUA</a></li>
@@ -635,13 +636,13 @@ html { font-size: 100%; }
       <div class="quick-ref">
         <div class="qr-badge" style="background:#e6f1fb;"><div class="qr-badge-label" style="color:#1a5cad;">KIN Length</div><div class="qr-badge-val" style="color:#1a5cad;">14 digits</div></div>
         <div class="qr-badge" style="background:#e0f2ef;"><div class="qr-badge-label" style="color:#0e7c6b;">Upload Window</div><div class="qr-badge-val" style="color:#0e7c6b;">3 working days</div></div>
-        <div class="qr-badge" style="background:#e6f1fb;"><div class="qr-badge-label" style="color:#1a5cad;">Go-Live</div><div class="qr-badge-val" style="color:#1a5cad;">Late Dec 2026*</div></div>
+        <div class="qr-badge" style="background:#e6f1fb;"><div class="qr-badge-label" style="color:#1a5cad;">Go-Live</div><div class="qr-badge-val" style="color:#1a5cad;">Late Dec 2026 (tentative)</div></div>
         <div class="qr-badge" style="background:#e0f2ef;"><div class="qr-badge-label" style="color:#0e7c6b;">Registry</div><div class="qr-badge-val" style="color:#0e7c6b;">CERSAI</div></div>
       </div>
     </div>
     <div class="sidebar-card">
       <div class="sidebar-card-title">Related Articles</div>
-      <a class="sb-link" href="kyc-legal-framework-2025.html">KYC Rulebook after 2025 (RBI · SEBI · CKYC liability)<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2h8v8M10 2L2 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sb-link" href="kyc-legal-framework-2025.html">KYC rules after 2025: RBI, SEBI and CKYC liability<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2h8v8M10 2L2 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="sb-link" href="ekyc-vs-ckyc-comparison.html">eKYC vs CKYC — Full Comparison<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2h8v8M10 2L2 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="sb-link" href="ekyc-uidai-guide.html">eKYC Complete Technical Reference<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2h8v8M10 2L2 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="sb-link" href="ekyc-trust-chain.html">Trust Chain &amp; Sub-KUA Governance<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2h8v8M10 2L2 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -665,5 +666,6 @@ html { font-size: 100%; }
 </footer>
 
 <script defer src="site-global.js"></script>
+<script defer src="kb-v4.js"></script>
 </body>
 </html>
