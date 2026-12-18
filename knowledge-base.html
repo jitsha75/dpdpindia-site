@@ -171,49 +171,152 @@ html { font-size: 100%; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 </style>
+<link rel="stylesheet" href="kb-v4.css">
+<link rel="stylesheet" href="site-chrome.css">
 </head>
-<body>
+<body class="kb4">
 
-<!-- ===== MASTHEAD ===== -->
-<div class="masthead">
-  <div class="masthead-text">India's Premier <span>DPDP Act &amp; Cyber Crime</span> Research Portal · Knowledge Base</div>
-</div>
-
-<!-- ===== NAV ===== -->
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <div class="nav-brand-seal">DPDP</div>
-      <div class="nav-brand-name">
-        <strong>DPDPIndia.in</strong>
-        <span>Data Protection · Cyber Crime</span>
-      </div>
+<!-- ===== SITE HEADER (shared, from homepage) ===== -->
+<a class="sx-skip" href="#sx-main" style="position:absolute;left:-9999px;top:0;z-index:1000;">Skip to main content</a>
+<div class="sx-masthead"><p>India's Premier <span>DPDP · Cyber Crime · PSU Data Governance</span> Research Portal · Est. 2024</p></div>
+<div class="sx-nav" role="navigation" aria-label="Main">
+  <div class="sx-nav-inner">
+    <a href="index.html" class="sx-brand" aria-label="DPDPIndia.in home">
+      <span class="sx-seal" aria-hidden="true">DPDP</span>
+      <span class="sx-brand-name"><strong>DPDPIndia.in</strong><span>Data Protection · Cyber Crime</span></span>
     </a>
-    <ul class="nav-menu">
-      <li class="nav-item"><a href="dpdp-kb.html">DPDP Act</a></li>
-      <li class="nav-item"><a href="cyber-fraud-hub.html">Cyber Crime</a></li>
-      <li class="nav-item active"><a href="knowledge-base.html">Knowledge Base</a></li>
-      <li class="nav-item"><a href="blog.html">Articles</a></li>
-      <li class="nav-item"><a href="cyber-fraud-hub.html" class="nav-cta">🚨 1930 Helpline</a></li>
+    <ul class="sx-menu">
+      <li class="sx-item">
+        <a href="dpdp-kb.html" aria-haspopup="true">DPDP Act ▾</a>
+        <div class="sx-drop">
+          <div class="sx-drop-label">Understand</div>
+          <a href="dpdp-act.html">Plain-Language Guide</a>
+          <a href="dpdp-rights.html">Your Rights</a>
+          <a href="dpdp-rules.html">DPDP Rules 2025</a>
+          <a href="dpdp-genesis.html">How the Law Came to Be</a>
+          <div class="sx-drop-label" style="margin-top:0.5rem;">Comply</div>
+          <a href="for-businesses.html">Business Compliance Kit</a>
+          <a href="dpdp-fiduciary-obligations.html">Fiduciary Obligations</a>
+          <a href="dpdp-exemptions.html">Exemptions</a>
+          <a href="dpdp-adjudication.html">Penalties &amp; Adjudication</a>
+        </div>
+      </li>
+      <li class="sx-item">
+        <a href="cyber-fraud-hub.html" aria-haspopup="true">Cyber Crime ▾</a>
+        <div class="sx-drop">
+          <div class="sx-drop-label">Fraud Types</div>
+          <a href="cybercrime-financial.html">Financial / UPI / Digital Arrest</a>
+          <a href="cybercrime-personal.html">Personal &amp; Social Crimes</a>
+          <a href="cybercrime-children.html">Crimes Against Children</a>
+          <div class="sx-drop-label" style="margin-top:0.5rem;">Take Action</div>
+          <a href="cybercrime-remedy-guide.html">How to Report, Step by Step</a>
+          <a href="cyber-fraud-hub.html">Fraud Alert Hub</a>
+          <a href="cybercrime-electronic-evidence.html">Preserving Evidence</a>
+        </div>
+      </li>
+      <li class="sx-item">
+        <a href="psu-data-governance.html" aria-haspopup="true">For Govt &amp; PSU ▾</a>
+        <div class="sx-drop">
+          <div class="sx-drop-label">Two Pillars</div>
+          <a href="psu-data-governance.html">PSU Governance Hub</a>
+          <a href="psu-privacy-kb.html">Privacy Compliance (DPDPA)</a>
+          <a href="psu-cag-audit-kb.html">CAG Audit &amp; COBIT KB</a>
+          <div class="sx-drop-label" style="margin-top:0.5rem;">Implement</div>
+          <a href="psu-data-governance.html#timeline">18-Month Timeline</a>
+          <a href="psu-cag-audit-kb.html#bcpl">BCPL Case Study</a>
+          <a href="contact.html?subject=PSU+Templates">Request Templates</a>
+        </div>
+      </li>
+      <li class="sx-item">
+        <a href="knowledge-base.html" aria-haspopup="true">Knowledge Base ▾</a>
+        <div class="sx-drop sx-kb">
+          <div><h4>IT Act 2000</h4>
+            <a href="itact-kb.html">IT Act Overview</a>
+            <a href="itact-sections.html">Key Sections</a>
+            <a href="itact-intermediary.html">Intermediary Liability</a>
+            <a href="itact-certIn.html">CERT-In Directions</a>
+            <a href="itact-certin-ai.html">CERT-In and AI</a></div>
+          <div><h4>Aadhaar &amp; KYC</h4>
+            <a href="ekyc-kb.html">eKYC Overview</a>
+            <a href="ckyc-kb.html">CKYC 2.0 Guide</a>
+            <a href="kyc-legal-framework-2025.html">KYC Rules after 2025</a>
+            <a href="ekyc-uidai-guide.html">UIDAI Guide</a>
+            <a href="ekyc-offline-verification.html">Offline Verification</a></div>
+          <div><h4>AI &amp; Policy</h4>
+            <a href="ai-hub.html">AI Intelligence Hub</a>
+            <a href="ai-india-rulebook.html">India AI Rulebook 2026</a>
+            <a href="ai-rbi-financial-sector.html">RBI AI Rules</a>
+            <a href="ai-privacy.html">AI &amp; Privacy</a>
+            <a href="ai-global-regs.html">Global AI Regs</a></div>
+          <div><h4>Case Law</h4>
+            <a href="case-tracker.html">Case Tracker</a>
+            <a href="privacy-constitutional.html">Right to Privacy</a>
+            <a href="itact-shreya-singhal.html">Shreya Singhal</a></div>
+          <div><h4>Articles</h4>
+            <a href="blog.html">All Articles</a>
+            <a href="blog-gdpr-vs-dpdp-comparison.html">GDPR vs DPDP</a>
+            <a href="blog-dpdp-consent-frameworks.html">Consent Frameworks</a></div>
+          <div><h4>Newsletter</h4>
+            <a href="monthly-briefing.html">Monthly Briefings</a>
+            <a href="monthly-briefing-2026-12.html">December 2026 (latest)</a>
+            <a href="monthly-briefing-2026-11.html">November 2026</a>
+            <a href="monthly-briefing-2026-10.html">October 2026</a></div>
+          <div><h4>Index</h4>
+            <a href="knowledge-base.html">All Knowledge Base pages</a></div>
+        </div>
+      </li>
+      <li class="sx-item"><a href="blog.html">Articles</a></li>
+      <li class="sx-item"><a href="cyber-fraud-hub.html" class="sx-cta">🚨 1930 Helpline</a></li>
+      <li class="sx-item"><button class="sx-search" type="button" aria-label="Search the site" data-sx-search>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></li>
     </ul>
-    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="sx-actions">
+      <a href="cyber-fraud-hub.html" class="sx-cta-mini">🚨 1930</a>
+      <button class="sx-search" type="button" aria-label="Search the site" data-sx-search>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="sx-ham" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sx-mm"><span></span><span></span><span></span></button>
+    </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
+</div>
+<div class="sx-mm" id="sx-mm" aria-label="Site menu">
+  <div class="sx-mm-grid">
     <ul>
-      <span class="mm-label">Pillars</span>
-      <li><a href="dpdp-kb.html">DPDP Act</a></li>
-      <li><a href="cyber-fraud-hub.html">Cyber Crime</a></li>
-      <li><a href="knowledge-base.html">Knowledge Base</a></li>
-      <span class="mm-label">Knowledge Base</span>
-      <li><a href="#itact">IT Act 2000</a></li>
-      <li><a href="#ekyc">Aadhaar &amp; KYC Processes</a></li>
-      <li><a href="#ai">AI Intelligence</a></li>
-      <li><a href="#cases">Case Tracker</a></li>
-      <li><a href="#articles">Articles</a></li>
-      <li><a href="#newsletter">Newsletter</a></li>
+      <li><span class="sx-mm-label">DPDP Act</span></li>
+      <li><a href="dpdp-kb.html">DPDP Act Overview</a></li>
+      <li><a href="dpdp-act.html">Plain-Language Guide</a></li>
+      <li><a href="dpdp-rights.html">Your Rights</a></li>
+      <li><a href="dpdp-rules.html">DPDP Rules 2025</a></li>
+      <li><a href="for-businesses.html">Business Compliance</a></li>
+      <li><span class="sx-mm-label">Cyber Crime</span></li>
+      <li><a href="cyber-fraud-hub.html">Fraud Alert Hub</a></li>
+      <li><a href="cybercrime-financial.html">Financial Fraud</a></li>
+      <li><a href="cybercrime-remedy-guide.html">How to Report</a></li>
+      <li><span class="sx-mm-label">For Govt &amp; PSU</span></li>
+      <li><a href="psu-data-governance.html">PSU Governance Hub</a></li>
+      <li><a href="psu-privacy-kb.html">DPDPA for PSUs</a></li>
+      <li><a href="psu-cag-audit-kb.html">CAG Audit &amp; COBIT KB</a></li>
+    </ul>
+    <ul>
+      <li><span class="sx-mm-label">Knowledge Base</span></li>
+      <li><a href="knowledge-base.html">All Knowledge Base pages</a></li>
+      <li><a href="itact-kb.html">IT Act 2000</a></li>
+      <li><a href="ekyc-kb.html">Aadhaar &amp; KYC</a></li>
+      <li><a href="ckyc-kb.html">CKYC 2.0 Guide</a></li>
+      <li><a href="kyc-legal-framework-2025.html">KYC Rules after 2025</a></li>
+      <li><a href="ai-hub.html">AI Intelligence</a></li>
+      <li><a href="ai-india-rulebook.html">India AI Rulebook 2026</a></li>
+      <li><a href="case-tracker.html">Case Tracker</a></li>
+      <li><a href="blog.html">Articles</a></li>
+      <li><a href="monthly-briefing.html">Newsletter</a></li>
+      <li><span class="sx-mm-label">Other</span></li>
+      <li><a href="for-individuals.html">For Individuals</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
-</nav>
+  <a href="cyber-fraud-hub.html" class="sx-mm-cta">🚨 Report cyber fraud: call 1930</a>
+</div>
+<!-- ===== /SITE HEADER ===== -->
+
 
 <!-- ===== BREADCRUMB ===== -->
 <div class="crumb"><a href="index.html">Home</a> › Knowledge Base</div>
@@ -246,6 +349,37 @@ html { font-size: 100%; }
   </div>
 </div>
 
+<!-- ===== WHAT'S NEW (Dec 2026) ===== -->
+<style>
+.kb-new{max-width:var(--max);margin:1.6rem auto 0;padding:0 1.5rem;}
+.kb-new-inner{border-top:2px solid var(--prussian);border-bottom:1px solid var(--rule);padding:1.2rem 0 1.4rem;}
+.kb-new-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.9rem;}
+.kb-new-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--prussian);}
+.kb-new-date{font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--mist);}
+.kb-new-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.kb-new-card{display:block;padding:0.2rem 1.1rem 0.2rem 0;margin-right:1.1rem;border-right:1px solid var(--rule);}
+.kb-new-card:last-child{border-right:0;margin-right:0;}
+.kb-new-card b{display:block;font-family:'Source Serif 4',serif;font-size:1.02rem;color:var(--prussian);line-height:1.3;margin-bottom:0.3rem;text-decoration:underline;text-decoration-color:rgba(179,95,8,0.5);text-underline-offset:3px;}
+.kb-new-card:hover b{color:var(--saffron);}
+.kb-new-card span{display:block;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--slate);line-height:1.5;}
+@media(max-width:980px){.kb-new-grid{grid-template-columns:1fr 1fr;row-gap:1rem;}.kb-new-card:nth-child(2){border-right:0;margin-right:0;}}
+@media(max-width:560px){.kb-new-grid{grid-template-columns:1fr;}.kb-new-card{border-right:0;margin-right:0;}}
+</style>
+<section class="kb-new" id="whats-new" aria-labelledby="kb-new-title">
+  <div class="kb-new-inner">
+    <div class="kb-new-head">
+      <h2 class="kb-new-title" id="kb-new-title">New guides on India's AI and KYC rules</h2>
+      <span class="kb-new-date">Added 17 December 2026</span>
+    </div>
+    <div class="kb-new-grid">
+      <a class="kb-new-card" href="ai-india-rulebook.html"><b>India AI Rulebook 2026</b><span>Every AI rule from MeitY, RBI, CERT-In and SEBI, with its status.</span></a>
+      <a class="kb-new-card" href="ai-rbi-financial-sector.html"><b>RBI's AI rules for finance</b><span>The Model Risk Management Guidance (3 Dec) and Responsible AI Guidance (10 Dec).</span></a>
+      <a class="kb-new-card" href="itact-certin-ai.html"><b>CERT-In and AI</b><span>AI security audits, the four risk tiers and the 12-hour patching benchmark.</span></a>
+      <a class="kb-new-card" href="kyc-legal-framework-2025.html"><b>KYC rules after 2025</b><span>Who answers for a CKYC record, and when CKYCRR 2.0 goes live.</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== SECTION 1: IT ACT ===== -->
 <section class="kb-section" data-cat="itact" id="itact">
   <div class="kb-section-inner">
@@ -254,7 +388,7 @@ html { font-size: 100%; }
         <span class="kb-section-num">KB · 01</span>
         <h2 class="kb-section-title">IT Act <em>2000</em></h2>
       </div>
-      <span class="kb-section-count">8 PAGES</span>
+      <span class="kb-section-count">9 PAGES</span>
     </div>
     <p class="kb-section-deck">India's foundational cyber law — covers electronic governance, intermediary liability, CERT-In directions, adjudication, and landmark cases like Shreya Singhal.</p>
     <div class="kb-card-grid">
@@ -263,6 +397,7 @@ html { font-size: 100%; }
       <a href="itact-history.html" class="kb-card"><div class="kb-card-tag">Context</div><div class="kb-card-title">History of the IT Act</div><span class="kb-card-arrow">→</span></a>
       <a href="itact-intermediary.html" class="kb-card"><div class="kb-card-tag">Compliance</div><div class="kb-card-title">Intermediary Liability Rules</div><span class="kb-card-arrow">→</span></a>
       <a href="itact-certIn.html" class="kb-card"><div class="kb-card-tag">Directions</div><div class="kb-card-title">CERT-In Directions Explained</div><span class="kb-card-arrow">→</span></a>
+      <a href="itact-certin-ai.html" class="kb-card pinned"><div class="kb-card-tag">New, Dec 2026</div><div class="kb-card-title">CERT-In and AI: Blueprint and AI security audits</div><span class="kb-card-arrow">→</span></a>
       <a href="itact-adjudication.html" class="kb-card"><div class="kb-card-tag">Process</div><div class="kb-card-title">Adjudication under IT Act</div><span class="kb-card-arrow">→</span></a>
       <a href="itact-egovernance.html" class="kb-card"><div class="kb-card-tag">Public Sector</div><div class="kb-card-title">E-Governance Provisions</div><span class="kb-card-arrow">→</span></a>
       <a href="itact-shreya-singhal.html" class="kb-card"><div class="kb-card-tag">Case Law</div><div class="kb-card-title">Shreya Singhal v. Union of India</div><span class="kb-card-arrow">→</span></a>
@@ -276,14 +411,15 @@ html { font-size: 100%; }
     <div class="kb-section-head">
       <div class="kb-section-head-left">
         <span class="kb-section-num">KB · 02</span>
-        <h2 class="kb-section-title">Aadhaar &amp; <em>KYC Processes</em></h2>
+        <h2 class="kb-section-title">Aadhaar, eKYC &amp; <em>CKYC</em></h2>
       </div>
-      <span class="kb-section-count">10 PAGES</span>
+      <span class="kb-section-count">11 PAGES</span>
     </div>
     <p class="kb-section-deck">UIDAI's identity stack and CERSAI's Central KYC Registry — eKYC, CKYC 2.0, offline verification, the trust chain, datacenter architecture, fee structures and sandbox onboarding for fintechs.</p>
     <div class="kb-card-grid">
       <a href="ekyc-kb.html" class="kb-card pinned"><div class="kb-card-tag">★ Pinned · Hub</div><div class="kb-card-title">eKYC Overview Hub</div><span class="kb-card-arrow">→</span></a>
-      <a href="ckyc-kb.html" class="kb-card pinned"><div class="kb-card-tag">★ New · CKYC 2.0</div><div class="kb-card-title">CKYC 2.0 — Complete Guide</div><span class="kb-card-arrow">→</span></a>
+      <a href="ckyc-kb.html" class="kb-card pinned"><div class="kb-card-tag">Updated 17 Dec 2026</div><div class="kb-card-title">CKYC 2.0 guide and go-live status</div><span class="kb-card-arrow">→</span></a>
+      <a href="kyc-legal-framework-2025.html" class="kb-card pinned"><div class="kb-card-tag">New, Dec 2026</div><div class="kb-card-title">KYC rules after 2025: RBI, SEBI and CKYC liability</div><span class="kb-card-arrow">→</span></a>
       <a href="ekyc-uidai-guide.html" class="kb-card"><div class="kb-card-tag">Guide</div><div class="kb-card-title">UIDAI Authentication Guide</div><span class="kb-card-arrow">→</span></a>
       <a href="ekyc-offline-verification.html" class="kb-card"><div class="kb-card-tag">Process</div><div class="kb-card-title">Offline Verification (XML / QR)</div><span class="kb-card-arrow">→</span></a>
       <a href="ekyc-vs-offline-comparison.html" class="kb-card"><div class="kb-card-tag">Comparative</div><div class="kb-card-title">eKYC vs Offline — Side by Side</div><span class="kb-card-arrow">→</span></a>
@@ -304,11 +440,13 @@ html { font-size: 100%; }
         <span class="kb-section-num">KB · 03</span>
         <h2 class="kb-section-title">AI <em>Intelligence</em></h2>
       </div>
-      <span class="kb-section-count">18 PAGES</span>
+      <span class="kb-section-count">20 PAGES</span>
     </div>
     <p class="kb-section-deck">India's AI landscape — foundations, regulations, risk frameworks, threat models, and how AI intersects with DPDP, cybercrime, crypto/VDA and the metaverse.</p>
     <div class="kb-card-grid">
       <a href="ai-hub.html" class="kb-card pinned"><div class="kb-card-tag">★ Pinned · Hub</div><div class="kb-card-title">AI Intelligence Hub</div><span class="kb-card-arrow">→</span></a>
+      <a href="ai-india-rulebook.html" class="kb-card pinned"><div class="kb-card-tag">New tracker</div><div class="kb-card-title">India AI Rulebook 2026</div><span class="kb-card-arrow">→</span></a>
+      <a href="ai-rbi-financial-sector.html" class="kb-card pinned"><div class="kb-card-tag">New, RBI</div><div class="kb-card-title">RBI's AI rules: model risk and responsible AI</div><span class="kb-card-arrow">→</span></a>
       <a href="ai-intro.html" class="kb-card"><div class="kb-card-tag">Foundation</div><div class="kb-card-title">Introduction to AI</div><span class="kb-card-arrow">→</span></a>
       <a href="ai-history.html" class="kb-card"><div class="kb-card-tag">Context</div><div class="kb-card-title">History &amp; Evolution of AI</div><span class="kb-card-arrow">→</span></a>
       <a href="ai-personalities.html" class="kb-card"><div class="kb-card-tag">People</div><div class="kb-card-title">Key AI Personalities</div><span class="kb-card-arrow">→</span></a>
@@ -386,7 +524,7 @@ html { font-size: 100%; }
     </div>
     <p class="kb-section-deck">Briefings curated by the DPDPIndia team — daily news, weekly recap, and monthly deep-dive on DPDP, IT Act and cyber-crime.</p>
     <div class="kb-card-grid">
-      <a href="/latest-issue.html" class="kb-card pinned"><div class="kb-card-tag">★ Latest Issue</div><div class="kb-card-title">Monthly Briefing — November 2026</div><span class="kb-card-arrow">→</span></a>
+      <a href="/latest-issue.html" class="kb-card pinned"><div class="kb-card-tag">★ Latest Issue</div><div class="kb-card-title">Monthly Briefing — December 2026</div><span class="kb-card-arrow">→</span></a>
       <a href="monthly-briefing-2026-10.html" class="kb-card"><div class="kb-card-tag">Monthly</div><div class="kb-card-title">Monthly Briefing — October 2026</div><span class="kb-card-arrow">→</span></a>
       <a href="monthly-briefing-2026-09.html" class="kb-card"><div class="kb-card-tag">Monthly</div><div class="kb-card-title">Monthly Briefing — September 2026</div><span class="kb-card-arrow">→</span></a>
       <a href="monthly-briefing-2026-08.html" class="kb-card"><div class="kb-card-tag">Monthly</div><div class="kb-card-title">Monthly Briefing — August 2026</div><span class="kb-card-arrow">→</span></a>
@@ -400,36 +538,7 @@ html { font-size: 100%; }
 </section>
 
 <!-- ===== FOOTER ===== -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div>
-      <h4>DPDPIndia.in</h4>
-      <p style="font-size:0.82rem;line-height:1.6;color:rgba(248,244,236,0.55);max-width:380px;">India's premier independent research portal on the Digital Personal Data Protection Act 2023, IT Act 2000, Aadhaar eKYC and cyber crime.</p>
-    </div>
-    <div>
-      <h4>Pillars</h4>
-      <a href="dpdp-kb.html">DPDP Act</a>
-      <a href="cyber-fraud-hub.html">Cyber Crime</a>
-      <a href="knowledge-base.html">Knowledge Base</a>
-    </div>
-    <div>
-      <h4>Audience</h4>
-      <a href="for-individuals.html">Individuals</a>
-      <a href="for-businesses.html">Businesses</a>
-      <a href="legal.html">Legal</a>
-    </div>
-    <div>
-      <h4>Reach Us</h4>
-      <a href="contact.html">Contact</a>
-      <a href="monthly-briefing.html">Newsletter</a>
-      <a href="cyber-fraud-hub.html" style="color:#F0A840;">🚨 1930 Helpline</a>
-    </div>
-  </div>
-  <div class="footer-legal">
-    <span>© 2024–2026 DPDPIndia.in · Research &amp; advocacy portal</span>
-    <span>Not legal advice · See <a href="legal.html" style="color:rgba(248,244,236,0.6);text-decoration:underline;">terms</a></span>
-  </div>
-</footer>
+
 
 <script>
   // Hamburger
@@ -470,5 +579,40 @@ html { font-size: 100%; }
   });
 </script>
 
+<script defer src="kb-v4.js"></script>
+<!-- ===== SITE FOOTER (shared, from homepage) ===== -->
+<div class="sx-footer" role="contentinfo">
+  <div class="sx-footer-inner">
+    <div>
+      <div class="sx-fh">DPDPIndia.in</div>
+      <p>India's premier independent research portal on the Digital Personal Data Protection Act 2023, IT Act 2000, Aadhaar eKYC and cyber crime. For citizens, businesses, and legal professionals.</p>
+    </div>
+    <div>
+      <div class="sx-fh">Pillars</div>
+      <a href="dpdp-kb.html">DPDP Act</a>
+      <a href="cyber-fraud-hub.html">Cyber Crime</a>
+      <a href="psu-data-governance.html">Govt &amp; PSU Data Governance</a>
+      <a href="knowledge-base.html">Knowledge Base</a>
+    </div>
+    <div>
+      <div class="sx-fh">For You</div>
+      <a href="for-individuals.html">Individuals</a>
+      <a href="for-businesses.html">Businesses</a>
+      <a href="legal.html">Legal Researchers</a>
+    </div>
+    <div>
+      <div class="sx-fh">Reach Us</div>
+      <a href="contact.html">Contact</a>
+      <a href="monthly-briefing.html">Newsletter</a>
+      <a href="cyber-fraud-hub.html" class="sx-help">🚨 1930 Helpline</a>
+    </div>
+  </div>
+  <div class="sx-footer-legal">
+    <span>© 2024–2026 DPDPIndia.in · Research &amp; advocacy portal</span>
+    <span>Not legal advice · See <a href="legal.html">terms</a></span>
+  </div>
+</div>
+<!-- ===== /SITE FOOTER ===== -->
+<script defer src="site-chrome.js"></script>
 </body>
 </html>

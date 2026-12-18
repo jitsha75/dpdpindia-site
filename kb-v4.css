@@ -1,0 +1,239 @@
+/* =====================================================================
+   DPDPIndia.in · Knowledge Base design layer v4 (Dec 2026)
+   One visual system for every Knowledge Base page, whatever template
+   the page was first built with. Loaded last, after page styles.
+
+   Basis: front-page brand (navy + saffron, Playfair / Source Serif /
+   DM Sans) refined with UI UX Pro Max guidance for knowledge-base and
+   legal sites: white background, one accent, clear hierarchy,
+   WCAG 2.2 AA contrast, visible focus, no decorative dark panels.
+   Dark mode (site-global toggle) is left untouched.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ---------- Tokens ---------- */
+html:not([data-theme="dark"]) body.kb4 {
+  --k-bg: #FDFAF5;            /* homepage --cream */
+  --k-panel: #F8F4EC;         /* homepage --parchment */
+  --k-panel-2: #F2EDE2;       /* homepage --paper */
+  --k-navy: #1B2B3A;          /* headings, primary */
+  --k-navy-2: #1B3A6B;        /* secondary navy, links on hover */
+  --k-text: #1A1610;          /* homepage --ink */
+  --k-slate: #2D3D4E;         /* homepage --slate, decks */
+  --k-muted: #6B655A;         /* homepage --mist, darkened slightly for AA */
+  --k-rule: rgba(26,22,16,0.12);
+  --k-rule-strong: rgba(212,118,10,0.25);
+  --k-accent: #D4760A;        /* homepage --saffron (decorative, large text, borders) */
+  --k-accent-text: #A85A06;   /* saffron for small text, AA on cream */
+  --k-accent-soft: #FFF8EC;
+  --k-ok: #1A6B3A; --k-ok-soft: #EDF7F0;
+  --k-warn: #8A5A00; --k-warn-soft: #FFF6E0;
+  --k-risk: #B3261E; --k-risk-soft: #FDEEEC;
+  --k-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --k-display: 'Playfair Display', Georgia, serif;
+  --k-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --k-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Remap every legacy template's variables onto the system */
+  --cream: #FDFAF5; --parchment: #F8F4EC; --paper: #F2EDE2; --white: #FDFAF5;
+  --ink: #1A1610; --prussian: #1B2B3A; --slate: #2D3D4E; --mist: #6B655A;
+  --saffron: #D4760A; --saffron-lt: #F0A840; --ochre: #B8862C;
+  --chakra-blue: #1B3A6B; --indigo: #1B3A6B;
+  --rule: rgba(26,22,16,0.12); --rule-gold: rgba(212,118,10,0.25);
+  --navy: #1B2B3A; --navy2: #1B3A6B; --navy3: #2F3A45;
+  --blue: #1B3A6B; --blue-light: #1B3A6B; --blue-lt: #EEF1F5;
+  --amber: #D4760A; --amber-light: #D4760A;
+  --teal: #1B3A6B; --teal-light: #1B3A6B; --purple: #1B3A6B;
+  --coral: #B3261E; --red: #B3261E; --danger: #B3261E; --green: #1A6B3A;
+  --surface: #FDFAF5; --surface2: #F8F4EC; --surface3: #F2EDE2;
+  --text: #1A1610; --text2: #2D3D4E; --text3: #6B655A;
+  --border: rgba(26,22,16,0.12); --border2: rgba(26,22,16,0.2);
+  --ai: #D4760A; --ai-lt: #A85A06; --ai-dim: #F2EDE2; --ai-rule: rgba(26,22,16,0.12);
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow: 0 2px 12px rgba(26,22,16,0.06); --shadow-sm: 0 2px 12px rgba(26,22,16,0.06); --shadow-md: 0 8px 40px rgba(26,22,16,0.10);
+
+  background: var(--k-bg) !important;
+  color: var(--k-text);
+  font-family: var(--k-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Skip link + focus (WCAG 2.2) ---------- */
+.k-skip { position: absolute; left: -9999px; top: 0; z-index: 1000; }
+.k-skip:focus { left: 1rem; top: 0.5rem; background: #1B2B3A; color: #fff !important; padding: 0.6rem 1rem; border-radius: 4px; font: 600 0.9rem 'DM Sans', sans-serif; }
+html:not([data-theme="dark"]) body.kb4 :focus-visible { outline: 3px solid var(--k-accent) !important; outline-offset: 2px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { body.kb4 * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Site chrome: masthead + nav stay as on the front page ---------- */
+html:not([data-theme="dark"]) body.kb4 .nv3-nav { background: #FDFAF5; }
+
+/* ---------- Page headers: every legacy hero becomes one light header ---------- */
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .pillar-hero, .page-hero, .cs-hero, .case-hero, .ai-page-hero, .ai-section-hero, .chakra-hero, .blog-hero, .psu-hero) {
+  background: linear-gradient(180deg, #FDFAF5 0%, #F2EDE2 100%) !important;
+  color: var(--k-text) !important;
+  border-bottom: 1px solid var(--k-rule) !important;
+  box-shadow: none !important;
+  padding-top: clamp(1.75rem, 4vw, 3rem) !important;
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem) !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .page-hero, .ai-page-hero, .blog-hero)::before,
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .page-hero, .ai-page-hero, .blog-hero)::after { display: none !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .hub-hero, .page-hero, .ai-page-hero, .blog-hero) :is(h1, .page-title, .kb-hero-title, .hero-title) {
+  font-family: var(--k-display) !important;
+  font-weight: 900 !important;
+  color: var(--k-text) !important;
+  font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .page-hero, .blog-hero) :is(h1, .page-title, .hero-title) :is(em, span, i) { color: var(--k-accent) !important; font-style: italic !important; font-weight: 400 !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.article-header, header.header, .header, .page-header, .ai-hero, .hero, .kb-hero, .page-hero, .blog-hero) :is(p, .header-deck, .header-sub, .page-deck, .hero-deck, .kb-hero-deck, .ai-hero-deck) {
+  color: var(--k-slate) !important;
+  font-family: var(--k-serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 300 !important;
+  line-height: 1.55 !important;
+  max-width: 68ch;
+}
+/* breadcrumbs */
+html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb, .ai-breadcrumb) { font-family: var(--k-ui) !important; font-size: 0.82rem !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--k-muted) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) a { color: var(--k-navy-2) !important; text-decoration: underline; text-decoration-color: var(--k-rule-strong); text-underline-offset: 3px; }
+html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) :is(.cur, span:last-child) { color: var(--k-text) !important; }
+/* header badges / pills become quiet status tags */
+html:not([data-theme="dark"]) body.kb4 :is(.header-badge, .meta-pill, .hero-badge, .page-kicker, .kb-hero-kicker, .ai-hero-badge) {
+  background: transparent !important; border: 0 !important; color: var(--k-accent-text) !important;
+  font-family: var(--k-mono) !important; font-size: 0.65rem !important; letter-spacing: 0.22em !important; text-transform: uppercase !important; font-weight: 500 !important;
+  border-radius: 0 !important; padding: 0 !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.header-badge .dot, .page-kicker-line) { background: var(--k-accent) !important; }
+/* facts row */
+html:not([data-theme="dark"]) body.kb4 :is(.header-meta) { border-top: 1px solid var(--k-rule) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.meta-label) { font-family: var(--k-mono) !important; color: var(--k-muted) !important; letter-spacing: 0.15em !important; text-transform: uppercase !important; font-size: 0.6rem !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.meta-value) { font-family: var(--k-ui) !important; color: var(--k-navy) !important; font-weight: 600 !important; font-size: 0.9rem !important; }
+
+/* ---------- Reading content ---------- */
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .prose, .section-body, .ai-main, .article-content) :is(p, li, dd) {
+  font-family: var(--k-serif);
+  color: var(--k-text);
+}
+html:not([data-theme="dark"]) body.kb4 :is(.article-body, .prose, .article-content) :is(p, li) { font-size: 1.06rem; line-height: 1.72; }
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout) :is(h2) {
+  font-family: var(--k-display) !important; color: var(--k-navy) !important; font-weight: 700 !important;
+  letter-spacing: -0.005em; line-height: 1.25; text-wrap: balance;
+}
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout) :is(h3, h4) {
+  font-family: var(--k-ui) !important; color: var(--k-navy) !important; font-weight: 700 !important; letter-spacing: 0 !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout) :is(h2, h3) :is(em, i) { color: var(--k-accent) !important; font-weight: 400 !important; font-style: italic !important; }
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout, .page-wrap) a:not([class]) {
+  color: var(--k-navy); text-decoration: underline; text-decoration-color: rgba(212,118,10,0.45); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+html:not([data-theme="dark"]) body.kb4 :is(main, article, .article-body, .main, .ai-main, .page, .layout, .page-wrap) a:not([class]):hover { color: var(--k-accent-text); text-decoration-color: currentColor; }
+html:not([data-theme="dark"]) body.kb4 :is(strong, b) { color: var(--k-navy); }
+
+/* Kickers / eyebrow labels: small sentence-case UI labels in accent */
+html:not([data-theme="dark"]) body.kb4 :is(.section-kicker, .section-label, .hub-section-label, .kb-section-num, .g-section-label, .label, .kicker) {
+  font-family: var(--k-mono) !important; text-transform: uppercase !important; letter-spacing: 0.2em !important;
+  font-size: 0.62rem !important; font-weight: 500 !important; color: var(--k-accent-text) !important; background: transparent !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.section-kicker, .section-label)::before { background: var(--k-accent) !important; }
+
+/* ---------- Section headers in the IBM template (numbered circles) ---------- */
+html:not([data-theme="dark"]) body.kb4 .section { background: var(--k-bg) !important; border: 1px solid var(--k-rule) !important; box-shadow: none !important; border-radius: 6px !important; }
+html:not([data-theme="dark"]) body.kb4 .section-header { background: var(--k-bg) !important; border-bottom: 1px solid var(--k-rule) !important; }
+html:not([data-theme="dark"]) body.kb4 .section-header h2 { font-size: 1.35rem !important; }
+html:not([data-theme="dark"]) body.kb4 .section-header p { color: var(--k-muted) !important; font-family: var(--k-ui) !important; font-size: 0.9rem !important; }
+html:not([data-theme="dark"]) body.kb4 .section-num { background: var(--k-navy) !important; color: #fff !important; font-family: var(--k-ui) !important; }
+
+/* ---------- Side navigation / table of contents ---------- */
+html:not([data-theme="dark"]) body.kb4 :is(.sidebar, .ai-sidebar, aside) { background: transparent; }
+html:not([data-theme="dark"]) body.kb4 :is(.sidebar-card, .sidebar-box, .sidebar-nav, .sidebar-related, .ai-sidebar-card, .toc, .g-toc) {
+  background: var(--k-bg) !important; border: 1px solid var(--k-rule) !important; box-shadow: none !important; border-radius: 6px !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.sidebar-card-title, .sidebar-title, .sb-group-label, .cite-box-title, .nav-sep) {
+  font-family: var(--k-ui) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.82rem !important; font-weight: 700 !important; color: var(--k-navy) !important; background: transparent !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.toc-list a, .sidebar-nav a, .sidebar-links a, .sb-item, .sb-link) {
+  font-family: var(--k-ui) !important; font-size: 0.88rem !important; color: var(--k-text) !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.toc-list a, .sidebar-nav a, .sidebar-links a, .sb-item, .sb-link):hover,
+html:not([data-theme="dark"]) body.kb4 :is(.sb-item.active, .sidebar-links .active, .toc-list a.active, .sidebar-nav a.active) { color: var(--k-accent-text) !important; background: var(--k-accent-soft) !important; }
+
+/* ---------- Tables ---------- */
+html:not([data-theme="dark"]) body.kb4 table { border-collapse: collapse; box-shadow: none !important; border-radius: 0 !important; }
+html:not([data-theme="dark"]) body.kb4 table th {
+  background: var(--k-navy) !important; color: #FDFAF5 !important;
+  font-family: var(--k-mono) !important; font-size: 0.62rem !important; font-weight: 500 !important; letter-spacing: 0.12em !important; text-transform: uppercase !important;
+}
+html:not([data-theme="dark"]) body.kb4 table td { font-family: var(--k-ui); font-size: 0.95rem; color: var(--k-text) !important; background: var(--k-bg) !important; border-color: var(--k-rule) !important; line-height: 1.55; }
+html:not([data-theme="dark"]) body.kb4 table tbody tr:nth-child(even) td { background: var(--k-panel) !important; }
+html:not([data-theme="dark"]) body.kb4 table td:first-child { color: var(--k-navy) !important; font-weight: 600; }
+
+/* ---------- Callouts: one family, meaning carried by text + left rule ---------- */
+html:not([data-theme="dark"]) body.kb4 :is(.callout, .note-box, .cite-box, .info-box, .warning-box, .alert, .notice, .pullquote, .law-box, .highlight-box, .key-box, .tip-box) {
+  background: var(--k-panel) !important; border: 1px solid var(--k-rule) !important; border-left: 4px solid var(--k-navy) !important;
+  border-radius: 4px !important; box-shadow: none !important; color: var(--k-text) !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.callout-amber, .note-box.warning, .warning-box, .callout-coral) { border-left-color: var(--k-accent) !important; background: var(--k-accent-soft) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.note-box.danger, .callout-red, .alert-danger) { border-left-color: var(--k-risk) !important; background: var(--k-risk-soft) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.note-box.success, .callout-green) { border-left-color: var(--k-ok) !important; background: var(--k-ok-soft) !important; }
+html:not([data-theme="dark"]) body.kb4 :is(.callout-title) { font-family: var(--k-ui) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.92rem !important; color: var(--k-navy) !important; }
+
+/* ---------- Cards and tiles: flat, bordered, no shadow ---------- */
+html:not([data-theme="dark"]) body.kb4 :is(.kb-card, .rb-card, .india-card, .reg-card, .sector-card, .topic-card, .tile, .insight-card, .sidebar-card, .part-block, .split-left, .split-right, .qr-badge, .pillar-card, .blog-card, .article-card, .case-card, .timeline-card, .feature-card, .card) {
+  border-radius: 8px !important;
+}
+html:not([data-theme="dark"]) body.kb4 :is(.kb-card, .rb-card, .tile, .insight-card, .blog-card, .article-card, .case-card, .card):hover { box-shadow: 0 2px 12px rgba(26,22,16,0.06) !important; border-color: rgba(212,118,10,0.25) !important; }
+html:not([data-theme="dark"]) body.kb4 .qr-badge { background: var(--k-panel) !important; border: 1px solid var(--k-rule) !important; }
+html:not([data-theme="dark"]) body.kb4 .qr-badge :is(.qr-badge-label) { color: var(--k-muted) !important; font-family: var(--k-ui) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.75rem !important; }
+html:not([data-theme="dark"]) body.kb4 .qr-badge :is(.qr-badge-val) { color: var(--k-navy) !important; font-family: var(--k-ui) !important; }
+
+/* ---------- Status labels (text carries meaning, colour supports it) ---------- */
+html:not([data-theme="dark"]) body.kb4 .status-pill { font-family: var(--k-ui) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.78rem !important; font-weight: 600; border-radius: 4px !important; padding: 2px 8px !important; border-width: 1px; }
+html:not([data-theme="dark"]) body.kb4 .st-final { color: var(--k-ok) !important; background: var(--k-ok-soft); }
+html:not([data-theme="dark"]) body.kb4 .st-bind { color: var(--k-navy) !important; background: var(--k-panel-2); }
+html:not([data-theme="dark"]) body.kb4 .st-guid { color: var(--k-navy-2) !important; background: var(--k-bg); }
+html:not([data-theme="dark"]) body.kb4 .st-draft { color: var(--k-warn) !important; background: var(--k-warn-soft); }
+html:not([data-theme="dark"]) body.kb4 .st-pend { color: var(--k-risk) !important; background: var(--k-risk-soft); }
+
+/* ---------- Generic normaliser hooks set by kb-v4.js ---------- */
+html:not([data-theme="dark"]) body.kb4 .k-lit { background: var(--k-panel) !important; background-image: none !important; color: var(--k-text) !important; box-shadow: none !important; }
+html:not([data-theme="dark"]) body.kb4 .k-lit.k-lit-page { background: var(--k-bg) !important; }
+html:not([data-theme="dark"]) body.kb4 .k-lit::before, html:not([data-theme="dark"]) body.kb4 .k-lit::after { opacity: 0 !important; }
+html:not([data-theme="dark"]) body.kb4 .k-ink { color: var(--k-text) !important; }
+html:not([data-theme="dark"]) body.kb4 .k-ink-head { color: var(--k-navy) !important; }
+html:not([data-theme="dark"]) body.kb4 .k-ink-accent { color: var(--k-accent-text) !important; }
+html:not([data-theme="dark"]) body.kb4 .k-rule-fix { border-color: var(--k-rule) !important; }
+
+/* ---------- Footer stays dark, as on the front page ---------- */
+
+/* ---------- Layout comfort ---------- */
+@media (max-width: 760px) {
+  html:not([data-theme="dark"]) body.kb4 { font-size: 17px; }
+  html:not([data-theme="dark"]) body.kb4 table { display: block; overflow-x: auto; }
+}
+@media print {
+  body.kb4 :is(.nv3-nav, .nv3-masthead, .sidebar, .ai-sidebar, footer, .footer) { display: none !important; }
+}
+
+/* site-global.css styles anything with "callout" in its class; keep inner parts plain */
+html:not([data-theme="dark"]) body.kb4 [class*="callout"] [class*="callout"] {
+  background: transparent !important; border: 0 !important; padding: 0 !important; margin: 0 0 0.4rem !important; border-radius: 0 !important;
+  font-family: var(--k-ui) !important; font-size: 0.95rem !important; font-weight: 700 !important; color: var(--k-navy) !important; opacity: 1 !important;
+  text-transform: none !important; letter-spacing: 0 !important; line-height: 1.4 !important;
+}
+
+/* breadcrumbs wrap as a line, not as columns, on small screens */
+html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) { display: flex; flex-wrap: wrap; gap: 0.2rem 0.45rem; align-items: baseline; }
+html:not([data-theme="dark"]) body.kb4 :is(.breadcrumb, .crumb) > * { flex: 0 0 auto; }
+
+/* the site is light-only */
+:root { color-scheme: light; }
