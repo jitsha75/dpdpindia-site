@@ -750,6 +750,9 @@ html { font-size: 100%; }
 </style>
 <link rel="stylesheet" href="kb-v4.css">
 <link rel="stylesheet" href="site-chrome.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body class="kb4">
 <!--
@@ -1211,6 +1214,99 @@ html { font-size: 100%; }
           <button id="btnNext" onclick="stepNav(1)">Next →</button>
           <span class="step-counter" id="stepCounter"></span>
         </div>
+        <!-- Text version of the interactive walkthrough: readable without JavaScript -->
+        <details class="kyc-text-steps" style="margin-top:20px;border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;background:var(--surface);">
+          <summary style="cursor:pointer;font-weight:600;color:var(--text);">Read all seven steps as text</summary>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 1 — Resident provides consent and identity data</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>Resident → Bank App / Client Device.</strong> On the device (client app) — data never leaves plain text</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>Aadhaar number — entered on-screen (e.g. numeric keypad on app). Immediately hashed for wadh, encrypted in PID block before any network call.</li>
+            <li>Biometric — captured by STQC-certified L1 Registered Device. Encrypted inside TEE on-sensor before leaving the biometric chip.</li>
+            <li>OR OTP — 6-digit one-time password delivered by UIDAI to the Aadhaar-registered mobile number only.</li>
+            <li>Explicit consent — resident is shown the purpose and scope; taps 'I Agree'. This consent is recorded as rc='Y' in the Auth XML.</li>
+            <li>Auth type flag — bi (biometric), otp, or demo — determines which PID sub-element is populated.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Key design guarantee:</strong> The resident's biometric is encrypted inside the Registered Device's Trusted Execution Environment before it is ever accessible to the phone's OS, the bank app, or any network layer. No software on the phone can intercept it in plaintext.</p>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 2 — PID block constructed and Auth XML formed</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>Client Device / App → KUA Server (Bank Backend).</strong> On the bank app / KUA client — preparing the encrypted request</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>AES-256 session key generated freshly per transaction — encrypts biometric or OTP to form the PID Data element.</li>
+            <li>Session key encrypted with UIDAI's RSA-2048 public key — forms the SessionKey element. Only CIDR can open this.</li>
+            <li>SHA-256 HMAC of PID data computed using session key — forms the Hmac element for integrity verification.</li>
+            <li>wadh = SHA-256(deviceKey || sessionKey || Aadhaar_hash) — anti-replay token unique to this transaction.</li>
+            <li>Auth XML assembled: &lt;Auth ac='KUA_code' sa='Sub-KUA_code' txn='UKC:...' lk='...' ver='2.5'&gt; containing encrypted &lt;Pid&gt; block.</li>
+            <li>Entire Auth XML digitally signed by KUA's private key (RSA, held in HSM) — non-repudiation for UIDAI.</li>
+            <li>txn ID must begin with 'UKC:' namespace prefix for eKYC transactions (distinguishes from plain auth).</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Encryption guarantee:</strong> The bank's own backend server assembles the Auth XML but <em>cannot</em> read the biometric or Aadhaar number inside the PID block — those are encrypted to UIDAI's public key. The bank is essentially wrapping an opaque envelope that only UIDAI can open.</p>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Bank log at this step:</strong> txn ID, timestamp, auth type (BIO/OTP), KUA code (ac), Sub-KUA code (sa), device ID, STQC cert reference — and nothing else. Aadhaar number, biometric, OTP are not logged.</p>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 3 — eKYC request sent to ASA over secure channel</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>KUA Server (Bank) → ASA / KSA Server.</strong> KUA server → ASA/KSA → UIDAI CIDR (leased line)</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>Full eKYC XML posted over HTTPS to ASA endpoint: https://host/kyc/{ver}/{ac}/{uid[0]}/{uid[1]}/{asalk}</li>
+            <li>URL path contains: KUA licence code (ac), first two digits of Aadhaar (uid[0]/uid[1]) for routing only, ASA licence key (asalk).</li>
+            <li>de attribute (optional): if set to 'Y', instructs UIDAI to encrypt the KYC response to the ASA's public key instead of the KUA's — used when the ASA acts as a decryption proxy.</li>
+            <li>ASA receives the packet — it cannot decrypt the PID block (encrypted to UIDAI's key) or the Auth XML (signed by KUA's HSM key).</li>
+            <li>ASA forwards packet over dedicated leased line to CIDR — not via public internet.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>ASA's role:</strong> The ASA is a pure connectivity provider — a bonded courier who cannot open the letter they carry. UIDAI's security model is designed so that even a compromised ASA cannot access any biometric or personal data.</p>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 4 — UIDAI CIDR authenticates and generates eKYC response</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>ASA / KSA → UIDAI CIDR.</strong> Inside UIDAI's Central Identities Data Repository — the secure vault</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>CIDR verifies KUA digital signature on Auth XML — confirms the request is from the licenced KUA.</li>
+            <li>CIDR decrypts the SessionKey element using UIDAI's RSA private key.</li>
+            <li>CIDR decrypts the PID Data element using the recovered AES session key.</li>
+            <li>CIDR verifies the HMAC (Hmac element) for PID integrity.</li>
+            <li>CIDR performs 1:1 biometric match (fingerprint template / iris template / OTP) against stored record — matching is done only here, never exported.</li>
+            <li>On success: CIDR assembles KYC payload — Name, DOB, Gender, Address, Photo (JPEG), masked Aadhaar (last 4 digits), Mobile hash, Email hash.</li>
+            <li>CIDR encrypts KYC payload using KUA's public key (or ASA's if de='Y' was requested).</li>
+            <li>CIDR signs entire KycRes XML with UIDAI's private key (W3C XML-DSig).</li>
+            <li>Returns KycRes with: status, txn, ttl (time-to-live in seconds), encrypted Rar element containing KYC data.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>The vault guarantee:</strong> CIDR is the only location where biometric data is ever decrypted, and the decrypted form exists only in-memory for the duration of the comparison computation. No biometric template, in decrypted or encrypted form, is ever sent outside CIDR.</p>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>CIDR audit log:</strong> txn ID, KUA code, ASA code, authentication result code, timestamp, auth type — no biometric data, no Aadhaar number in plaintext in any log.</p>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 5 — Encrypted eKYC response travels back to KUA</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>UIDAI CIDR → ASA → KUA Server (HSM).</strong> UIDAI CIDR → ASA → KUA (response decrypted only at KUA's HSM)</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>KycRes XML (encrypted + UIDAI-signed) returned by CIDR to ASA over leased line.</li>
+            <li>ASA passes KycRes unchanged to KUA over HTTPS — ASA sees only ciphertext, no KYC data leakage at ASA layer.</li>
+            <li>KUA receives KycRes and first verifies UIDAI's digital signature against UIDAI's published public certificate (mandatory step).</li>
+            <li>KUA verifies the ttl (time-to-live) field — if the response is stale (TTL expired), it is discarded entirely.</li>
+            <li>KUA decrypts the Rar element using its RSA private key (held in FIPS 140-2 certified HSM) — demographic KYC data now available.</li>
+            <li>KUA now has: Name, DOB, Gender, Address, Photo (JPEG), masked Aadhaar, and optionally hashed Mobile/Email.</li>
+            <li>KUA stores the signed KycRes XML in Aadhaar Data Vault (ADV) — not in operational application database.</li>
+            <li>Aadhaar number (masked in response) referenced via uid-token in application logs and operational DB.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>HSM discipline:</strong> The KUA's private key must be held in a FIPS 140-2 certified Hardware Security Module. Decryption of the eKYC response happens inside the HSM — the private key is never extracted into application memory.</p>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Bank log at this step:</strong> txn ID, timestamp, uid-token, KUA code, Sub-KUA code, response status code, ttl — no name, address, photo, or Aadhaar number in application logs.</p>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 6 — KYC data shared with Sub-KUA (with restrictions)</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>KUA (Bank Backend) → Sub-KUA (if applicable).</strong> KUA forwards decrypted KYC data to authorised Sub-KUAs only</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>Decrypted demographic KYC data (Name, DOB, Address, Photo) forwarded only to UIDAI-approved Sub-KUAs — no others.</li>
+            <li>Sub-KUA identified by its sa code registered with UIDAI and approved for this KUA relationship.</li>
+            <li>Sub-KUA is contractually and legally bound by the same data-protection rules as the KUA.</li>
+            <li>Sub-KUA cannot pass the KYC data to any further party — Regulation 16 prohibits all onward transfer.</li>
+            <li>Biometric data is never forwarded to Sub-KUA under any circumstance — only demographic KYC.</li>
+            <li>eKYC signed XML stored in ADV — never in Sub-KUA's operational database.</li>
+            <li>KUA must log all Sub-KUA sharing events for UIDAI audit purposes.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Hard stop — Regulation 16:</strong> A KUA that shares eKYC data with a party that is not an approved Sub-KUA, or a Sub-KUA that shares data with any third party, is in direct violation of the Aadhaar Act. This is a criminal offence. The KUA is vicariously liable for all its Sub-KUAs.</p>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Bank log at this step:</strong> sharing event timestamp, uid-token, Sub-KUA code (sa), consent flag, customer internal reference — no KYC field values in logs.</p>
+          <h3 style="font-size:16px;margin:22px 0 4px;color:var(--text);">Step 7 — Aadhaar Data Vault (ADV) and long-term storage</h3>
+          <p style="font-size:14px;color:var(--text2);"><strong>KUA (Bank Backend) → Aadhaar Data Vault (ADV).</strong> Secure archival of the signed eKYC XML for compliance and audit</p>
+          <ul style="margin:8px 0 10px 20px;font-size:14px;line-height:1.7;color:var(--text2);overflow-wrap:anywhere;">
+            <li>The UIDAI-signed KycRes XML is stored in the ADV as a complete, immutable record — this serves as the legally valid proof of eKYC.</li>
+            <li>ADV uses AES-256 encryption for all stored records. Keys held in HSM.</li>
+            <li>ADV is physically or logically isolated from the bank's main application servers.</li>
+            <li>Access to ADV is restricted to authorised personnel on need-to-know basis, with full audit logging of every access.</li>
+            <li>Permitted hosting environments: bank's own UIDAI-compliant secure premises, MeitY GCC-empanelled cloud provider, or UIDAI-approved ADV-as-a-service.</li>
+            <li>Aadhaar numbers are tokenised in all other systems — application DB stores uid-token only.</li>
+            <li>Demographic data (Name, DOB, Address) derived from eKYC may be stored in the bank's KYC records separately from the ADV, without the Aadhaar number.</li>
+            <li>The signed eKYC XML in ADV must be retained as per applicable RBI/SEBI/IRDAI record-retention requirements.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Practical separation:</strong> The bank maintains three separate stores — (1) the ADV containing signed eKYC XMLs and tokenised Aadhaar references, (2) the KYC records store with demographic data (no Aadhaar number), and (3) operational application databases with uid-token only. This three-way separation is the UIDAI-mandated architecture for minimising data-breach risk.</p>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Complete transaction lifecycle log:</strong> txn ID → uid-token → auth-type → device-id → UIDAI response code → ADV reference ID → Sub-KUA sharing event (if any). This forms the full, auditable, compliance-grade trail with zero sensitive personal data in the log itself.</p>
+        </details>
       </div>
     </section>
 

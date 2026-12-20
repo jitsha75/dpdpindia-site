@@ -9,6 +9,11 @@
       "source": "/latest-issue.html",
       "destination": "/monthly-briefing-2026-12.html",
       "permanent": false
+    },
+    {
+      "source": "/index2.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
