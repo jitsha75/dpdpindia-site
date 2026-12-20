@@ -419,7 +419,7 @@ html { font-size: 100%; }
         <div><h2>Contractual Framework</h2><p>Section 8(2) — the Data Processing Agreement</p></div>
       </div>
       <div class="section-body prose">
-        <p>Section 8(2) of the DPDP Act requires that a Data Fiduciary engaging a Data Processor must do so only pursuant to a <strong>valid contract</strong>. The contract must require the Processor to:</p>
+        <p>Section 8(2) of the DPDP Act requires that a Data Fiduciary engaging a Data Processor must do so only under a <strong>valid contract</strong>. The Act does not list the contract's contents, but Rule 6 says it must provide for reasonable security safeguards. A good contract also requires the Processor to:</p>
         <ul>
           <li>Process personal data only as instructed by the Fiduciary — no independent use for the Processor's own purposes.</li>
           <li>Implement appropriate technical and organisational security measures as required under the Act.</li>
@@ -429,7 +429,7 @@ html { font-size: 100%; }
           <li>Make available to the Fiduciary all information necessary to demonstrate compliance with the Act.</li>
         </ul>
         <div class="note-box info">
-          <strong>Data Processing Agreements (DPAs):</strong> While the DPDP Act does not prescribe a standard form DPA (unlike GDPR Article 28 which provides a detailed template), the DPDP Rules 2025 are expected to specify minimum contractual requirements. In the interim, organisations should model DPAs on the Act's s. 8(2) requirements and international best practice (GDPR SCCs adapted for India).
+          <strong>Data Processing Agreements (DPAs):</strong> While the DPDP Act does not prescribe a standard form DPA (unlike GDPR Article 28 which provides a detailed template), and the DPDP Rules 2025 require only security terms (Rule 6(1)(f)). GDPR Article 28 is a useful model for the rest, adapted for India.
         </div>
         <p>Critically, a contractual arrangement between Fiduciary and Processor does not transfer the Fiduciary's regulatory obligations to the Processor. The Fiduciary remains accountable to the DPBI and to Data Principals — even where a breach is caused by the Processor's negligence.</p>
       </div>
@@ -442,9 +442,9 @@ html { font-size: 100%; }
       </div>
       <div class="section-body prose">
         <p>While the DPDP Act's security requirements (<span class="reg-ref">s. 8(5)</span>) are expressly imposed on Data Fiduciaries, Processors inherit these obligations contractually and must implement <strong>appropriate technical and organisational measures</strong> to protect personal data they process.</p>
-        <p>The DPDP Rules 2025 and industry guidance suggest the following security measures for Processors:</p>
+        <p>Rule 6 names encryption or masking, access control, logs and monitoring, back-ups, one year's log retention and contract terms. Combined with industry practice, that points to the following:</p>
         <ul>
-          <li><strong>Encryption:</strong> Personal data must be encrypted at rest and in transit using industry-standard protocols (AES-256, TLS 1.2+).</li>
+          <li><strong>Encryption:</strong> Encrypt personal data at rest and in transit using industry standards such as AES-256 and TLS 1.2 or later. The Rules do not name a standard.</li>
           <li><strong>Access controls:</strong> Role-based access control (RBAC), principle of least privilege, multi-factor authentication for systems handling personal data.</li>
           <li><strong>Logging and monitoring:</strong> Comprehensive audit logs of all access to personal data; anomaly detection systems; regular log review.</li>
           <li><strong>Incident response:</strong> A documented and tested incident response plan, including the breach notification process to the Fiduciary.</li>
@@ -453,7 +453,7 @@ html { font-size: 100%; }
           <li><strong>ISO 27001 / SOC 2:</strong> Certification against recognised information security standards is the practical minimum for cloud and IT service providers.</li>
         </ul>
         <div class="note-box success">
-          <strong>Security standards under DPDP Rules 2025:</strong> The Rules prescribe minimum security standards for Data Fiduciaries and their Processors — including requirements for periodic security audits, mandatory security certifications for SDFs and their critical Processors, and incident response timeframes. MeitY is expected to issue detailed technical guidance circulars in 2026.
+          <strong>Security standards under DPDP Rules 2025:</strong> Rule 6 sets the minimum safeguards a Data Fiduciary must take, including for processing by its Processors. The Rules do not require ISO or other certification. Yearly audits apply to Significant Data Fiduciaries (Rule 13).
         </div>
       </div>
     </section>
@@ -465,7 +465,7 @@ html { font-size: 100%; }
       </div>
       <div class="section-body prose">
         <p>A Data Processor frequently engages further entities — <strong>sub-processors</strong> — to perform parts of the processing activity. For example, a payroll SaaS company (Processor) may use a cloud infrastructure provider (sub-processor) to host its platform, and an SMS gateway (another sub-processor) to send payslips.</p>
-        <p>The DPDP Act does not expressly address sub-processors, but the contractual logic of s. 8(2) requires Processors to ensure that sub-processors are subject to equivalent obligations — particularly security standards and breach notification requirements. This must be reflected in the Data Processing Agreement between Fiduciary and Processor.</p>
+        <p>The DPDP Act does not expressly address sub-processors, but the Fiduciary is responsible for all processing on its behalf (s. 8(1)), so contracts should put sub-processors under equivalent obligations — particularly security standards and breach notification requirements. The Data Processing Agreement is the place to say so.</p>
         <p><strong>Best practice for sub-processor management:</strong></p>
         <ul>
           <li>Maintain a current register of all sub-processors with access to personal data.</li>

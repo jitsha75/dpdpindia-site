@@ -464,7 +464,7 @@ html { font-size: 100%; }
     <div class="hero-meta">
       <div class="meta-item">
         <span class="meta-label">Published</span>
-        <span class="meta-value">27 March 2026</span>
+        <span class="meta-value">27 March 2026 · Revised 20 December 2026</span>
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
@@ -495,7 +495,7 @@ html { font-size: 100%; }
   <main class="article-body">
 
     <p class="article-lead">
-      The definitions matter more than the labels. <strong>A Data Fiduciary is accountable; a Data Processor executes on behalf of the fiduciary.</strong> But this division of labor does not divide liability. Under DPDP Act §8(2), the fiduciary remains liable even when the processor fails. This creates an accountability gap that most Indian organizations are not yet addressing in their cloud contracts.
+      The definitions matter more than the labels. <strong>A Data Fiduciary is accountable; a Data Processor executes on behalf of the fiduciary.</strong> But this division of labor does not divide liability. Under DPDP Act §8(1), the fiduciary remains responsible even when the processor fails. This creates an accountability gap that most Indian organizations are not yet addressing in their cloud contracts.
     </p>
 
     <!-- SECTION 1 -->
@@ -505,14 +505,14 @@ html { font-size: 100%; }
 
       <div class="callout key">
         <div class="callout-label">📌 DPDP Act §2(i)</div>
-        <p>"The person who alone, or jointly with others, determines the purposes and means of processing of personal data."</p>
+        <p>"any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data"</p>
       </div>
 
       <p>Section 2(k) defines the Data Processor:</p>
 
       <div class="callout key">
         <div class="callout-label">📌 DPDP Act §2(k)</div>
-        <p>"The person who processes personal data on behalf of the data fiduciary."</p>
+        <p>"any person who processes personal data on behalf of a Data Fiduciary"</p>
       </div>
 
       <p>The distinction is clean: A fiduciary decides what data to collect and why. A processor does the technical work of storing, accessing, and managing that data. The fiduciary owns the decision; the processor owns the execution.</p>
@@ -523,41 +523,41 @@ html { font-size: 100%; }
     <!-- SECTION 2 -->
     <div class="article-section">
       <h2>Fiduciary Liability Under §8: The Accountability Gap</h2>
-      <p>Section 8(1) establishes the fiduciary's obligations when processing personal data:</p>
+      <p>Section 8, read with sections 6 and 11 to 14, sets the fiduciary's main obligations:</p>
 
       <ul class="solution-list">
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text">Process data <strong>only for the specified purpose</strong> (purpose limitation)</span>
+          <span class="solution-text">Limit consent-based processing to the data needed for the specified purpose (§6(1))</span>
         </li>
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text">Retain data <strong>only as long as necessary</strong> (storage limitation)</span>
+          <span class="solution-text">Erase data when consent is withdrawn or the purpose is served, unless a law requires it to be kept (§8(7))</span>
         </li>
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text">Implement <strong>security measures</strong> commensurate with the sensitivity of data</span>
+          <span class="solution-text">Take reasonable security safeguards to prevent a personal data breach (§8(5))</span>
         </li>
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text">Provide <strong>transparency</strong> to data principals about processing</span>
+          <span class="solution-text">Report every personal data breach to the Board and to each affected person (§8(6))</span>
         </li>
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text">Enable data principals to <strong>exercise their rights</strong> (access, correction, deletion)</span>
+          <span class="solution-text">Enable data principals to exercise their rights: access, correction, erasure, grievance redressal and nomination (§11–14)</span>
         </li>
       </ul>
 
-      <p>Now read Section 8(2):</p>
+      <p>Now read Section 8(1) itself:</p>
 
       <div class="callout risk">
-        <div class="callout-label">⚠ DPDP Act §8(2)</div>
-        <p>"Where a data fiduciary engages a data processor, the fiduciary shall ensure that the processor complies with the obligations specified in this section."</p>
+        <div class="callout-label">⚠ DPDP Act §8(1), shortened</div>
+        <p>"A Data Fiduciary shall, irrespective of any agreement to the contrary … be responsible for complying … in respect of any processing undertaken by it or on its behalf by a Data Processor."</p>
       </div>
 
-      <p>This is the accountability gap. The fiduciary does not outsource its legal responsibility. The fiduciary is responsible for ensuring the processor complies. If the processor fails, the fiduciary is liable — unless it can demonstrate it took all reasonable steps to ensure processor compliance.</p>
+      <p>This is the accountability gap. The fiduciary does not outsource its legal responsibility. The fiduciary is responsible for ensuring the processor complies. If the processor fails, the fiduciary answers for it. The Act has no "all reasonable steps" defence for processor failures, though the Board must weigh mitigation when it sets a penalty (§33(2)). Section 8(2) adds that a processor may be engaged only under a valid contract.</p>
 
-      <p>This is stricter than many organizations realize. It is not enough to hire a certified processor or sign a contract. The fiduciary must maintain ongoing oversight, audit processor systems, and respond when processor performance degrades.</p>
+      <p>This is stricter than many organizations realize. It is not enough to hire a certified processor or sign a contract. In practice, a careful fiduciary keeps up oversight, checks the processor's systems, and acts when performance slips.</p>
     </div>
 
     <!-- SECTION 3 -->
@@ -568,15 +568,15 @@ html { font-size: 100%; }
       <ul class="risk-list">
         <li>
           <span class="risk-icon">✓</span>
-          <span class="risk-text">Reasonable steps must be taken to <strong>verify the consent</strong> of a parent or guardian. A checkbox from someone claiming to be a parent is not reasonable.</span>
+          <span class="risk-text">Verifiable consent of a parent or lawful guardian is needed first, and Rule 10 requires due diligence that the parent is an identifiable adult. A checkbox from someone claiming to be a parent is not reasonable.</span>
         </li>
         <li>
           <span class="risk-icon">✓</span>
-          <span class="risk-text">Children's data <strong>must not be shared with third parties</strong> except under specific exemptions (e.g., legal requirement, safety).</span>
+          <span class="risk-text">Tracking, behavioural monitoring and targeted advertising directed at children are prohibited, as is processing likely to harm a child's well-being, subject to the exemptions in the Fourth Schedule.</span>
         </li>
         <li>
           <span class="risk-icon">✓</span>
-          <span class="risk-text">If processing is delegated to a processor, the fiduciary must <strong>verify the processor has measures in place</strong> appropriate for children's data protection.</span>
+          <span class="risk-text">If processing is delegated to a processor, the fiduciary stays responsible for it, so it should check that the processor's safeguards suit children's data.</span>
         </li>
       </ul>
 
@@ -591,28 +591,28 @@ html { font-size: 100%; }
     <!-- SECTION 4 -->
     <div class="article-section">
       <h2>IT Act Legacy: §43A and Pre-DPDP Liability</h2>
-      <p>Before the DPDP Act took effect, data security obligations were governed by the Information Technology Act 2000, Section 43A, and the IT (Reasonable Security Practices) Rules 2011. These rules remain operative until superseded by DPDP Rules.</p>
+      <p>Until the DPDP Act's main duties begin on 13 May 2027, private bodies' data security duties come from Section 43A of the Information Technology Act 2000 and the 2011 SPDI Rules made under it. Section 44(2) of the DPDP Act then omits Section 43A.</p>
 
-      <p>Section 43A imposes liability on "body corporates" (organizations) for failure to implement reasonable security practices. Critically, a body corporate is liable even if the security failure occurred at a vendor or processor level, provided the body corporate failed to exercise reasonable care in selecting and monitoring the vendor.</p>
+      <p>Section 43A imposes liability on "body corporates" (organizations) for failure to implement reasonable security practices. Where the failure happened at a vendor, the question is whether the body corporate itself was negligent in its security practices.</p>
 
-      <p>The DPDP Act does not eliminate IT Act §43A liability — it layers on top of it. A data breach can trigger liability under both Acts simultaneously:</p>
+      <p>The two regimes mostly follow one another and do not stack up:</p>
 
       <ul class="risk-list">
         <li>
           <span class="risk-icon">₹</span>
-          <span class="risk-text">DPDP Act penalty: Up to ₹100 crore for breach of fiduciary security obligations</span>
+          <span class="risk-text">DPDP Act penalty: Up to ₹250 crore for failing to take reasonable security safeguards, paid to the Consolidated Fund of India</span>
         </li>
         <li>
           <span class="risk-icon">₹</span>
-          <span class="risk-text">IT Act §43A penalty: Compensation for loss/damage suffered by affected individuals (no statutory cap, but typically assessed at ₹100,000 to ₹1,000,000 per person)</span>
+          <span class="risk-text">IT Act §43A: Compensation to the person affected, with no cap in the section, until it is omitted</span>
         </li>
         <li>
           <span class="risk-icon">₹</span>
-          <span class="risk-text">Cumulative exposure: Depending on breach size, easily exceeds ₹200-300 crore</span>
+          <span class="risk-text">After 13 May 2027: The DPDP Act gives the Board no power to award compensation</span>
         </li>
       </ul>
 
-      <p>The IT Rules also require breach notification. Unless your contract with your processor explicitly includes breach notification obligations and timelines, you will violate the notification requirement when your processor discovers a breach.</p>
+      <p>Reporting duties apply as well. The CERT-In Directions of 2022 require listed cyber incidents to be reported within 6 hours, and DPDP Rule 7 requires notice to the Board and affected people without delay, with a detailed report within 72 hours. If your contract does not make the processor tell you quickly, you may miss these deadlines.</p>
     </div>
 
     <!-- SECTION 5 -->
@@ -620,7 +620,7 @@ html { font-size: 100%; }
       <h2>Building Contractual Architecture: Data Processing Agreements</h2>
       <p>This is where most Indian organizations are weak. A Data Processing Agreement (DPA) is the legal mechanism by which a fiduciary delegates processing to a processor while maintaining accountability.</p>
 
-      <p>A compliant DPDP DPA must specify:</p>
+      <p>The Act requires a valid contract, and Rule 6 requires it to provide for reasonable security safeguards. A good DPA goes further and specifies:</p>
 
       <ul class="question-list">
         <li>
@@ -655,7 +655,7 @@ html { font-size: 100%; }
 
       <div class="callout risk">
         <div class="callout-label">⚠ Vendor Pushback</div>
-        <p>Cloud vendors often resist fiduciary audit rights, claiming "security through obscurity." This is unacceptable under DPDP. If a processor will not allow audit, the processor is not DPDP-compliant. The fiduciary cannot delegate to a processor it cannot verify.</p>
+        <p>Cloud vendors often resist fiduciary audit rights, claiming "security through obscurity." The Act does not give fiduciaries a right of audit, so it has to be negotiated. If a processor refuses, ask for independent assurance such as ISO 27001 or SOC 2 reports, because you remain responsible for its processing.</p>
       </div>
     </div>
 
@@ -665,24 +665,24 @@ html { font-size: 100%; }
       <p>Here are scenarios where the accountability gap becomes concrete liability:</p>
 
       <h3>Scenario 1: Cloud Vendor Breach</h3>
-      <p>Your SaaS processor (e.g., a payroll or CRM vendor) experiences a breach affecting 10,000 employee records. The processor's audit logs show the breach occurred six months ago but was not disclosed to you. You are not liable for the vendor's failure to detect the breach — but you are liable for not having contractual audit rights that would have enabled discovery. Fiduciary liability: DPDP §8(2) breach, IT Act §43A liability.</p>
+      <p>Your SaaS processor (e.g., a payroll or CRM vendor) experiences a breach affecting 10,000 employee records. The processor's audit logs show the breach occurred six months ago but was not disclosed to you. You answer for the vendor's security failure as if it were your own. Your duty to report starts when you become aware of the breach. Fiduciary liability: DPDP §8(5) read with §8(1).</p>
 
       <h3>Scenario 2: Unauthorized Sub-processor</h3>
-      <p>Your cloud processor (e.g., AWS) uses a third-party analytics vendor to process data within your environment without your explicit approval. The sub-processor is located in a jurisdiction with lax data protection laws. You are not liable for the sub-processor's processing — but you are liable for not having a sub-processor control clause in your DPA. Fiduciary liability: Breach of fiduciary obligation under §8(1).</p>
+      <p>Your cloud processor (e.g., AWS) uses a third-party analytics vendor to process data within your environment without your explicit approval. The sub-processor is located in a jurisdiction with lax data protection laws. The Act does not mention sub-processors, but processing done on your behalf remains your responsibility. A clause controlling sub-processors is how you manage that risk. Fiduciary liability: §8(1).</p>
 
       <h3>Scenario 3: Data Retention Violation</h3>
-      <p>Your processor retains backup copies of deleted customer data beyond the retention period specified in your contract. When a data principal requests deletion, the principal's data still exists in backup systems. The processor failed, but you failed to implement a deletion verification mechanism. Fiduciary liability: DPDP §5 storage limitation breach.</p>
+      <p>Your processor retains backup copies of deleted customer data beyond the retention period specified in your contract. When a data principal requests deletion, the principal's data still exists in backup systems. The processor failed, but you failed to implement a deletion verification mechanism. Fiduciary liability: DPDP §8(7), which requires you to make the processor erase the data too.</p>
 
       <h3>Scenario 4: Children's Data Sharing</h3>
-      <p>Your educational app collects children's data and stores it with a third-party processor. The processor shares aggregated analytics with a marketing firm, claiming "anonymized data is not personal data." You did not authorize this sharing and had no audit mechanism to prevent it. Fiduciary liability: DPDP §9 children's data breach, consent violation.</p>
+      <p>Your educational app collects children's data and stores it with a third-party processor. The processor shares aggregated analytics with a marketing firm, claiming "anonymized data is not personal data." You did not authorize this sharing and had no audit mechanism to prevent it. Fiduciary liability: DPDP §9 if the data can still identify a child and is used for tracking or targeted advertising, and §6 for use beyond the consent given.</p>
 
-      <p>In all four cases, the processor is not fully blameless — but the fiduciary remains liable unless it can demonstrate it took all reasonable steps to ensure processor compliance. That defense is weak without a DPA, audit rights, and evidence of monitoring.</p>
+      <p>In all four cases, the processor is not fully blameless — but the fiduciary answers to the Board. A sound DPA, audit rights and evidence of monitoring help to show mitigation, which the Board must consider under §33(2).</p>
     </div>
 
     <!-- SECTION 7 -->
     <div class="article-section">
       <h2>GDPR Article 28 vs DPDP §8: Key Differences</h2>
-      <p>The GDPR (Article 28) requires a "contract or other legal act" that binds the processor. The DPDP Act similarly requires a Data Processing Agreement. But there are subtle differences:</p>
+      <p>The GDPR (Article 28) requires a "contract or other legal act" that binds the processor. The DPDP Act requires a valid contract but says much less about its content:</p>
 
       <ul class="solution-list">
         <li>
@@ -691,27 +691,27 @@ html { font-size: 100%; }
         </li>
         <li>
           <span class="solution-icon">DPDP</span>
-          <span class="solution-text">Processor <strong>must ensure</strong> compliance with fiduciary obligations. The scope is broader — processor must actively implement security, handle deletion requests, and support data principal rights.</span>
+          <span class="solution-text">The Act places almost no direct duties on the processor. The fiduciary must pass on security, erasure and rights support by contract.</span>
         </li>
         <li>
           <span class="solution-icon">GDPR</span>
-          <span class="solution-text">Sub-processor can be engaged with <strong>prior notice</strong> to controller. GDPR allows opt-out, not opt-in.</span>
+          <span class="solution-text">A sub-processor needs the controller's prior written authorisation, specific or general. Under a general one, the controller must be told of changes and can object.</span>
         </li>
         <li>
           <span class="solution-icon">DPDP</span>
-          <span class="solution-text">Sub-processor requires <strong>explicit written approval</strong> from fiduciary. This is stricter than GDPR.</span>
+          <span class="solution-text">The Act says nothing about sub-processors. Approval rights have to be written into the contract.</span>
         </li>
         <li>
           <span class="solution-icon">GDPR</span>
-          <span class="solution-text">Controller <strong>can recover damages</strong> from processor only if processor breaches the contract. Processor is not jointly liable for controller's violations.</span>
+          <span class="solution-text">A processor can be fined and sued directly. Where both are responsible for the same damage, each is liable for the whole of it.</span>
         </li>
         <li>
           <span class="solution-icon">DPDP</span>
-          <span class="solution-text">Fiduciary is <strong>jointly liable</strong> with processor if processor's breach contributes to a data principal's harm. This creates shared liability exposure.</span>
+          <span class="solution-text">The fiduciary alone answers to the Board for the processor's failures. It recovers its loss from the processor under the contract.</span>
         </li>
       </ul>
 
-      <p>The DPDP standard is stricter on processor engagement and tighter on sub-processor control. Organizations migrating from GDPR-compliant practices may find their DPDP exposure is higher, not lower.</p>
+      <p>The GDPR is more detailed on processors. A GDPR-style contract is a good starting point in India, but the fiduciary carries more of the risk here because the Act does not penalise the processor directly.</p>
     </div>
 
     <!-- CLOSING THOUGHT -->
