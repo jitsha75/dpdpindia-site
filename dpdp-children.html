@@ -392,7 +392,7 @@ html { font-size: 100%; }
           <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;background:var(--white);">
             <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:7px;">Maximum Penalty</div>
             <div style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.3;">Up to ₹200 crore</div>
-            <div style="font-size:13px;color:var(--text2);line-height:1.65;">For breach of children's data obligations — the highest penalty tier under the Act.</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.65;">For breach of children's data obligations. Only security-safeguard failures carry a higher cap (₹250 crore).</div>
           </div>
         </div>
         <div class="prose">
@@ -409,7 +409,7 @@ html { font-size: 100%; }
       <div class="section-body">
         <div class="prose">
           <p>Section 9(1) requires that before processing any personal data of a child, the Data Fiduciary must obtain <strong>verifiable consent</strong> of the parent or lawful guardian. This is in addition to, not a substitute for, the standard consent requirements under Section 6.</p>
-          <p><strong>Verifiable consent requirements:</strong> The Rules (pending notification) are expected to specify mechanisms. Likely methods include: Aadhaar-based parental authentication, government ID verification, supervised digital consent flow. No method is foolproof.</p>
+          <p><strong>Verifiable consent requirements:</strong> Rule 10 of the <a href="https://dpdpa.com/DPDP_Rules_2025_English_only.pdf" target="_blank" rel="noopener">DPDP Rules 2025</a>, in force from <strong>13 May 2027</strong>, sets the test. The Data Fiduciary must check that the person giving consent is an identifiable adult, using (a) reliable identity and age details it already holds, or (b) identity and age details the person provides voluntarily, directly or through a virtual token issued by an authorised entity, such as a Digital Locker service provider.</p>
         </div>
         <div style="border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px;">
           <div style="padding:12px 18px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;"><div style="width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:7px;flex-shrink:0;"></div><div style="font-size:13.5px;color:var(--text2);"><strong>Process only consented data:</strong> Process only the data consented to, for the consented purpose</div></div>
@@ -418,18 +418,18 @@ html { font-size: 100%; }
           <div style="padding:12px 18px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;"><div style="width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:7px;flex-shrink:0;"></div><div style="font-size:13.5px;color:var(--text2);"><strong>On withdrawal:</strong> Stop processing and delete data (subject to lawful retention obligations)</div></div>
           <div style="padding:12px 18px;display:flex;gap:10px;align-items:flex-start;"><div style="width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:7px;flex-shrink:0;"></div><div style="font-size:13.5px;color:var(--text2);"><strong>Record-keeping:</strong> Maintain records of how consent was obtained and verified</div></div>
         </div>
-        <div class="note-box warning"><strong>Implementation challenge:</strong> The requirement for "verifiable" parental consent is one of the most technically challenging aspects of the Act. Aadhaar-based verification raises privacy concerns of its own; other mechanisms may be circumvented by determined children. Until Rules are notified, Data Fiduciaries should implement reasonable age-gating, document their due diligence, and build consent infrastructure that can be upgraded when Rules are finalised.</div>
+        <div class="note-box warning"><strong>Implementation challenge:</strong> The requirement for "verifiable" parental consent is one of the most technically challenging aspects of the Act. Aadhaar-based verification raises privacy concerns of its own; other mechanisms may be circumvented by determined children. Data Fiduciaries should use the time before 13 May 2027 to build a Rule 10 verification flow, test it and document their due diligence.</div>
       </div>
     </section>
 
     <section class="section" id="s3">
       <div class="section-header">
         <div class="section-num">03</div>
-        <div><h2>Absolute Prohibited Activities Under Section 9(3)</h2><p>Three categories of processing that cannot be permitted for children, under any circumstances</p></div>
+        <div><h2>Prohibited Activities Under Section 9(2) and 9(3)</h2><p>Three categories of processing that parental consent cannot unlock</p></div>
       </div>
       <div class="section-body">
         <div class="prose">
-          <p>Section 9(3) imposes <strong>absolute prohibitions</strong> on three categories of processing — these cannot be unlocked by parental consent or any other mechanism:</p>
+          <p>Section 9(3) bars tracking or behavioural monitoring of children and advertising targeted at them. Section 9(2) bars processing likely to harm a child's well-being. <strong>Parental consent does not lift these bars.</strong> The Section 9(3) bars are relaxed only for the classes and purposes listed in Rule 12 and the Fourth Schedule (see section 05):</p>
         </div>
         <div style="margin-bottom:16px;border:1px solid var(--red);border-left:3px solid var(--red);border-radius:var(--radius-lg);padding:18px 20px;background:var(--white);">
           <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:7px;">Prohibition 1</div>
@@ -446,7 +446,7 @@ html { font-size: 100%; }
           <div style="font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.3;">Processing Detrimental to Well-being</div>
           <div style="font-size:13px;color:var(--text2);line-height:1.65;">Data Fiduciaries must NOT undertake any processing that may be detrimental to the well-being of the child. This is a principles-based catch-all — it covers processing that could cause psychological harm, addictive engagement patterns, undermining of self-esteem, or interference with healthy development.</div>
         </div>
-        <div class="note-box danger"><strong>Absolute prohibitions:</strong> These three prohibitions apply ABSOLUTELY — even if the parent consented, even if the child "wants" the service, and even if the processing is core to the platform's existing business model. Platform operators must redesign Indian-market products if their model depends on behavioural targeting or tracking of any users who may be under 18.</div>
+        <div class="note-box danger"><strong>No consent workaround:</strong> These prohibitions apply even if the parent consented, even if the child "wants" the service, and even if the processing is core to the platform's business model. The only exceptions are those in Rule 12 and any notification under Section 9(5). Platform operators must redesign Indian-market products if their model depends on behavioural targeting or tracking of any users who may be under 18.</div>
         <div style="margin-top:20px;overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:13px;">
             <thead>
@@ -479,13 +479,13 @@ html { font-size: 100%; }
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:12px;color:var(--text2);">Location tracking for safety features</td>
-                <td style="padding:12px;color:var(--text2);"><strong style="color:var(--amber);">Uncertain</strong></td>
-                <td style="padding:12px;color:var(--text2);">Rules to clarify — purpose limitation key</td>
+                <td style="padding:12px;color:var(--text2);"><strong style="color:var(--green);">Yes, if limited</strong></td>
+                <td style="padding:12px;color:var(--text2);">Real-time location only, for the child's safety, protection or security (Fourth Schedule, Part B, item 4)</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:12px;color:var(--text2);">Analytics on aggregate, non-identifiable data</td>
-                <td style="padding:12px;color:var(--text2);"><strong style="color:var(--amber);">Uncertain</strong></td>
-                <td style="padding:12px;color:var(--text2);">Rules to clarify</td>
+                <td style="padding:12px;color:var(--text2);"><strong style="color:var(--green);">Yes</strong></td>
+                <td style="padding:12px;color:var(--text2);">Outside the Act if no child is identifiable from the data (Section 2(t))</td>
               </tr>
               <tr>
                 <td style="padding:12px;color:var(--text2);">Serving age-appropriate content categories</td>
@@ -505,27 +505,28 @@ html { font-size: 100%; }
       </div>
       <div class="section-body">
         <div class="prose">
-          <p>The central practical challenge of Section 9 is: how does a Data Fiduciary know whether a user is under 18? The Act requires compliance but does not specify the verification mechanism — this is left to the DPDP Rules (draft released 2025, pending finalisation).</p>
-          <p><strong>Three approaches under policy discussion:</strong></p>
+          <p>The central practical challenge of Section 9 is: how does a Data Fiduciary know whether a user is under 18? The Act and the Rules do not prescribe one age-check method for users. Rule 10 sets how a <em>parent's</em> identity and adulthood are verified, and the Fourth Schedule allows processing needed to confirm that a user is not a child.</p>
+          <p><strong>Three approaches in practice:</strong></p>
           <p><strong>1. Self-declaration with liability shift:</strong> User self-declares age at registration. Platforms add contractual language shifting liability to the user if they provide false information. Risk: easily circumvented; may not satisfy "verifiable" standard.</p>
-          <p><strong>2. Aadhaar-based age verification:</strong> Leverages UIDAI's DigiYatra/age-band token architecture to confirm age range (e.g., "above 18") without revealing full identity. Technically sound but raises privacy-of-minors concerns and requires Aadhaar coverage.</p>
-          <p><strong>3. Consent Manager platforms (S.2(g)):</strong> Third-party registered Consent Managers act as intermediaries — they verify parental identity and manage consent flows on behalf of Data Fiduciaries. This is the most architecturally clean solution once the Consent Manager framework is operationalised.</p>
+          <p><strong>2. Virtual token from an authorised entity:</strong> Rule 10 accepts identity and age details shared through a token issued by an entity entrusted by law or Government, including a Digital Locker service provider. This confirms that the parent is an adult without the platform collecting a copy of an identity document.</p>
+          <p><strong>3. Consent Manager platforms (S.2(g)):</strong> Third-party registered Consent Managers act as intermediaries — they verify parental identity and manage consent flows on behalf of Data Fiduciaries. Rule 4, which governs their registration, has been in force since 13 November 2026.</p>
         </div>
-        <div class="note-box info"><strong>Until Rules are notified:</strong> Data Fiduciaries should: (a) implement reasonable age-declaration at signup; (b) apply Section 9 protections to all users where age cannot be verified; (c) build technical architecture that can integrate with Aadhaar-based verification or Consent Manager APIs once available; (d) document all due diligence measures taken.</div>
+        <div class="note-box info"><strong>Before 13 May 2027:</strong> Data Fiduciaries should: (a) implement reasonable age-declaration at signup; (b) apply Section 9 protections to all users where age cannot be verified; (c) build a parental-consent flow that meets Rule 10, including support for Digital Locker tokens; (d) document all due diligence measures taken.</div>
       </div>
     </section>
 
     <section class="section" id="s5">
       <div class="section-header">
         <div class="section-num">05</div>
-        <div><h2>Exemptions & Reduced Threshold (S.9(4))</h2><p>Government discretion to exempt certain Data Fiduciaries</p></div>
+        <div><h2>Exemptions & Reduced Threshold (S.9(4) and 9(5))</h2><p>Who is exempt under Rule 12 and the Fourth Schedule</p></div>
       </div>
       <div class="section-body">
         <div class="prose">
-          <p>Section 9(4) empowers the Central Government to notify, by Rules, certain Data Fiduciaries or classes of Data Fiduciaries for whom Section 9(1) (parental consent) and Section 9(3) (prohibitions) will not apply, or will apply with modifications.</p>
-          <p><strong>Potential categories being considered for exemption:</strong> Educational technology platforms, healthcare platforms for minors, government welfare schemes serving children, parental monitoring/safety apps.</p>
+          <p>Section 9(4) lets the Rules exempt classes of Data Fiduciaries, or purposes, from Section 9(1) (parental consent) and Section 9(3) (tracking and targeted advertising). Rule 12 and the Fourth Schedule now list them. Separately, Section 9(5) lets the Central Government notify a lower age for a Data Fiduciary whose processing is verifiably safe.</p>
+          <p><strong>Exempt classes (Part A):</strong> clinical and mental health establishments, healthcare and allied healthcare professionals, educational institutions, crèches and child day care centres, and transport providers engaged by them.</p>
+<p><strong>Exempt purposes (Part B):</strong> legal duties in a child's interest, government subsidies and benefits, email-only accounts, real-time location for safety, keeping harmful content away from children, and confirming that a user is not a child. Each exemption covers only what is necessary for that purpose.</p>
         </div>
-        <div class="note-box warning"><strong>Exemption controversy:</strong> Section 9(4) has been criticised by child rights advocates and digital rights organisations as creating a potential "whitelist" of platforms exempt from the core child protection obligations. The scope of exemptions will be a key test of the Government's commitment. Parliament will not see these exemptions before they are notified — they are subordinate legislation under the Rules.</div>
+        <div class="note-box warning"><strong>Exemption controversy:</strong> Section 9(4) has been criticised by child rights advocates and digital rights organisations as creating a potential "whitelist" of platforms exempt from the core child protection obligations. The Fourth Schedule covers health, education, childcare, welfare and safety uses. It contains no general exemption for ed-tech or social media platforms.</div>
       </div>
     </section>
 
@@ -563,14 +564,14 @@ html { font-size: 100%; }
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:12px;color:var(--text2);">Behavioural tracking banned</td>
-                <td style="padding:12px;color:var(--text2);">Yes — absolute</td>
+                <td style="padding:12px;color:var(--text2);">Yes — Rule 12 exceptions only</td>
                 <td style="padding:12px;color:var(--text2);">Yes (under 13)</td>
                 <td style="padding:12px;color:var(--text2);">Restricted</td>
                 <td style="padding:12px;color:var(--text2);">Yes</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:12px;color:var(--text2);">Targeted advertising banned</td>
-                <td style="padding:12px;color:var(--text2);">Yes — absolute</td>
+                <td style="padding:12px;color:var(--text2);">Yes — Rule 12 exceptions only</td>
                 <td style="padding:12px;color:var(--text2);">Yes (under 13)</td>
                 <td style="padding:12px;color:var(--text2);">Restricted</td>
                 <td style="padding:12px;color:var(--text2);">Yes</td>
@@ -599,7 +600,7 @@ html { font-size: 100%; }
             </tbody>
           </table>
         </div>
-        <div class="note-box success"><strong>Global leadership:</strong> India's Section 9, with its uniform 18-year threshold and absolute prohibition on behavioural tracking and targeted advertising, places India among the most protective children's data regimes globally — comparable to the UK Children's Code and more comprehensive than COPPA for the 13–17 age group that COPPA does not protect.</div>
+        <div class="note-box success"><strong>Global leadership:</strong> India's Section 9, with its uniform 18-year threshold and near-total prohibition on behavioural tracking and targeted advertising, places India among the most protective children's data regimes globally — comparable to the UK Children's Code and more comprehensive than COPPA for the 13–17 age group that COPPA does not protect.</div>
       </div>
     </section>
 
