@@ -464,7 +464,7 @@ html { font-size: 100%; }
     <div class="hero-meta">
       <div class="meta-item">
         <span class="meta-label">Published</span>
-        <span class="meta-value">27 March 2026</span>
+        <span class="meta-value">27 March 2026 · Revised 20 December 2026</span>
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
@@ -495,7 +495,7 @@ html { font-size: 100%; }
   <main class="article-body">
 
     <p class="article-lead">
-      When the PM Gati Shakti National Master Plan was launched in October 2021, it represented a landmark moment in Indian infrastructure governance: for the first time, 16 core infrastructure ministries — Railways, Highways, Power, Telecom, Petroleum, Shipping, Aviation, Water Resources, and others — agreed to feed their geospatial and operational data into a unified, purpose-built platform hosted on the NIC cloud. The promise was clear: <strong>coordinated, data-driven infrastructure planning at national scale.</strong> Today, as the DPDP Act enters force, that promise is being tested by a structural governance flaw that the architects of the platform may not have fully anticipated.
+      When the PM Gati Shakti National Master Plan was launched in October 2021, it represented a landmark moment in Indian infrastructure governance: for the first time, 16 core infrastructure ministries — Railways, Highways, Power, Telecom, Petroleum, Shipping, Aviation, Water Resources, and others — agreed to feed their geospatial and operational data into a unified, purpose-built platform hosted on the NIC cloud. The promise was clear: <strong>coordinated, data-driven infrastructure planning at national scale.</strong> Today, as the DPDP Act comes into force in phases, that promise is being tested by a structural governance flaw that the architects of the platform may not have fully anticipated.
     </p>
 
     <!-- SECTION 1 -->
@@ -522,11 +522,11 @@ html { font-size: 100%; }
         </li>
       </ul>
 
-      <p>The platform was designed with a single, pragmatic objective: enable ministries to visualise, analyse, and coordinate their respective infrastructure plans on a common geospatial canvas. But the DPDP Act — which came into force nearly three years after Gati Shakti's launch — now forces an uncomfortable question that was never formally addressed in the platform's governance framework: <strong>When data from multiple fiduciaries converges on a unified platform, who bears the legal responsibility for ensuring that the combined dataset complies with India's data protection obligations?</strong></p>
+      <p>The platform was designed with a single, pragmatic objective: enable ministries to visualise, analyse, and coordinate their respective infrastructure plans on a common geospatial canvas. But the DPDP Act, enacted in August 2023 with its main duties starting on 13 May 2027, now forces an uncomfortable question that was never formally addressed in the platform's governance framework: <strong>When data from multiple fiduciaries converges on a unified platform, who bears the legal responsibility for ensuring that the combined dataset complies with India's data protection obligations?</strong></p>
 
       <div class="callout risk">
         <div class="callout-label">⚠ Legal Exposure</div>
-        <p>Under DPDP Act s. 2(i), a <strong>Data Fiduciary</strong> is defined as "any person, including the State, who alone or in conjunction with others determines the purpose and means of processing of personal data." The definition is broad. But it is also circular in multi-source aggregation contexts: if the NIC hosts the platform, is the NIC the fiduciary? If individual ministries are the sources, are they each fiduciaries? If the DPIIT coordinates the scheme, does accountability attach there? The Act does not yet provide clarity on joint fiduciary responsibility in government platform contexts.</p>
+        <p>Under DPDP Act s. 2(i), a <strong>Data Fiduciary</strong> is defined as "any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data", and section 2(s) says a person includes the State. The definition is broad. But it is also circular in multi-source aggregation contexts: if the NIC hosts the platform, is the NIC the fiduciary? If individual ministries are the sources, are they each fiduciaries? If the DPIIT coordinates the scheme, does accountability attach there? The words "in conjunction with" allow for joint fiduciaries, but the Act does not say how they share responsibility.</p>
       </div>
     </div>
 
@@ -548,7 +548,7 @@ html { font-size: 100%; }
         </li>
         <li>
           <span class="q-icon">Q</span>
-          <span class="q-text">Under the DPDP Act s. 5 (purpose limitation), if drone survey data was collected for property tax assessment, is it compliant to use the same data for infrastructure planning on a national scale? Does a fresh consent or statutory basis need to be established?</span>
+          <span class="q-text">Consent under the DPDP Act is limited to the specified purpose (s. 6(1)), and State processing without consent must fit a legitimate use (s. 7(b) or (c)). If drone survey data was collected for property tax assessment, is it compliant to use the same data for infrastructure planning on a national scale? Does a fresh consent or statutory basis need to be established?</span>
         </li>
         <li>
           <span class="q-icon">Q</span>
@@ -565,14 +565,14 @@ html { font-size: 100%; }
     <!-- SECTION 3 -->
     <div class="article-section">
       <h2>The Drone Rules and the SVAMITVA Data Chain</h2>
-      <p>The Ministry of Civil Aviation's Drone Rules 2021 have liberalised aerial survey data collection. The SVAMITVA Scheme (Pradhan Mantri Scheme for Formalization of Unlisted Workers), administered by the Ministry of Panchayati Raj, uses drone-based surveys to map rural abadi (settlement) boundaries and create verifiable land ownership records for rural property holders.</p>
+      <p>The Ministry of Civil Aviation's Drone Rules 2021 have liberalised aerial survey data collection. The SVAMITVA Scheme (Survey of Villages and Mapping with Improvised Technology in Village Areas), administered by the Ministry of Panchayati Raj, uses drone-based surveys to map rural abadi (settlement) boundaries and create verifiable land ownership records for rural property holders.</p>
 
       <p>SVAMITVA data is now flowing into Gati Shakti as a source layer. This creates a specific compliance chain that is worth examining:</p>
 
       <ul class="risk-list">
         <li>
           <span class="risk-icon">§</span>
-          <span class="risk-text"><strong>Data Collection.</strong> Drone surveys collect high-resolution aerial imagery that can identify individual properties, land use, and settlement patterns. This imagery is inherently <strong>location-linked and inferable</strong> to individuals under the DPDP Act definition of personal data.</span>
+          <span class="risk-text"><strong>Data Collection.</strong> Drone surveys collect high-resolution aerial imagery that can identify individual properties, land use, and settlement patterns. It becomes personal data under the DPDP Act when an individual is identifiable by it or in relation to it, for example once a plot is linked to its owner.</span>
         </li>
         <li>
           <span class="risk-icon">§</span>
@@ -580,7 +580,7 @@ html { font-size: 100%; }
         </li>
         <li>
           <span class="risk-icon">§</span>
-          <span class="risk-text"><strong>Sharing to Gati Shakti.</strong> Processed SVAMITVA layers are shared with Gati Shakti for national infrastructure visualisation. At this point, the NIC (or the platform operator) becomes a <strong>joint processor or secondary fiduciary</strong> — but the exact legal classification remains undefined.</span>
+          <span class="risk-text"><strong>Sharing to Gati Shakti.</strong> Processed SVAMITVA layers are shared with Gati Shakti for national infrastructure visualisation. At this point, the NIC (or the platform operator) may be a data processor for the ministry, or a fiduciary if it also decides purpose and means. That depends on the facts and has not been publicly settled.</span>
         </li>
       </ul>
 
@@ -590,22 +590,22 @@ html { font-size: 100%; }
     <!-- SECTION 4 -->
     <div class="article-section">
       <h2>Critical Infrastructure, IT Act Obligations, and CERT-In Compliance</h2>
-      <p>The IT Act 2000, s. 70, defines <strong>Protected Systems</strong> as "computer resources or communication devices connected to a computer resource of the critical information infrastructure." The scope of this definition may extend to Gati Shakti, especially if the platform hosts infrastructure-critical data (power grid coordinates, pipeline routes, telecommunications backbone).</p>
+      <p>Under s. 70 of the IT Act 2000, the appropriate Government may notify as a protected system any computer resource that directly or indirectly affects the facility of Critical Information Infrastructure. Gati Shakti could be a candidate, especially if the platform hosts infrastructure-critical data (power grid coordinates, pipeline routes, telecommunications backbone).</p>
 
-      <p>If Gati Shakti is designated (or could be argued to be) a protected system, then IT Act compliance obligations become binding:</p>
+      <p>A system becomes protected only when it is notified. Several other IT Act duties are worth checking now:</p>
 
       <ul class="risk-list">
         <li>
           <span class="risk-icon">▸</span>
-          <span class="risk-text"><strong>CERT-In Directions 2022.</strong> Mandatory incident reporting within 6 hours of discovering a security breach; maintenance of logs for 180 days; deployment of intrusion detection systems (IDS) and regular vulnerability assessments.</span>
+          <span class="risk-text"><strong>CERT-In Directions 2022.</strong> Listed cyber incidents must be reported within 6 hours of noticing them, and logs kept for 180 days. These apply whether or not a system is protected.</span>
         </li>
         <li>
           <span class="risk-icon">▸</span>
-          <span class="risk-text"><strong>IT Act s. 43A.</strong> Liability of data fiduciaries for failure to maintain reasonable security measures. This now overlaps with DPDP Act s. 8 (Security Safeguards).</span>
+          <span class="risk-text"><strong>IT Act s. 43A.</strong> Applies to bodies corporate, not government departments, and will be omitted when DPDP Act s. 44(2) takes effect. The security duty for departments is then DPDP Act s. 8(5).</span>
         </li>
         <li>
           <span class="risk-icon">▸</span>
-          <span class="risk-text"><strong>Cross-ministry breach cascade risk.</strong> If a breach in Gati Shakti exposes shared data, all fiduciaries whose data is on the platform may face concurrent liability under both the IT Act and the DPDP Act.</span>
+          <span class="risk-text"><strong>Cross-ministry breach cascade risk.</strong> If a breach in Gati Shakti exposes shared data, each fiduciary whose data is on the platform may have its own DPDP Act duties to report the breach and answer for security.</span>
         </li>
       </ul>
 
@@ -620,7 +620,7 @@ html { font-size: 100%; }
     <!-- SECTION 5 -->
     <div class="article-section">
       <h2>Justice Puttaswamy and the Precedent for Aggregated State Data</h2>
-      <p>In <em>Justice K.S. Puttaswamy v Union of India (2017) 10 SCC 1,</em> the Supreme Court recognised that <strong>privacy is a fundamental right</strong> — and it is a right that attaches to individuals' interactions with the State. While the Court was focused on Aadhaar, the reasoning extends directly to large-scale government data aggregation:</p>
+      <p>In <em>Justice K.S. Puttaswamy v Union of India (2017) 10 SCC 1,</em> the Supreme Court recognised that <strong>privacy is a fundamental right</strong> — and it is a right that attaches to individuals' interactions with the State. The question reached the Court in a challenge to Aadhaar, and the reasoning extends directly to large-scale government data aggregation:</p>
 
       <blockquote style="font-size:0.9rem;font-weight:300;color:var(--slate);border-left:3px solid var(--saffron);padding-left:1rem;margin:1.5rem 0;line-height:1.8;">The collection, collation, retention, analysis and publication of personal information by the State constitutes an invasion of privacy unless authorised by valid legislation which prescribes safeguards, including principles of purpose limitation, data minimisation, and security.
       </blockquote>
@@ -644,11 +644,11 @@ html { font-size: 100%; }
         </li>
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text"><strong>Purpose-Bound Access Controls.</strong> The platform must implement granular, role-based access controls so that a ministry accessing the platform for its sector (e.g., railways) cannot by default view sensitive data from another sector. This is essential under DPDP Act s. 5 (purpose limitation).</span>
+          <span class="solution-text"><strong>Purpose-Bound Access Controls.</strong> The platform must implement granular, role-based access controls so that a ministry accessing the platform for its sector (e.g., railways) cannot by default view sensitive data from another sector. This supports the purpose limits in DPDP Act ss. 6(1) and 7 and the access controls in Rule 6.</span>
         </li>
         <li>
           <span class="solution-icon">✓</span>
-          <span class="solution-text"><strong>Audit Logging and Breach Readiness.</strong> The platform must maintain comprehensive audit logs of all data access, queries, and exports. In the event of a breach, the designated fiduciary must have the capability to notify all affected data principals within 72 hours (as required by DPDP Act s. 8(6) and CERT-In Directions 2022).</span>
+          <span class="solution-text"><strong>Audit Logging and Breach Readiness.</strong> The platform must maintain comprehensive audit logs of all data access, queries, and exports. In the event of a breach, the designated fiduciary must be able to notify the Board and all affected data principals without delay, send the Board a detailed report within 72 hours (DPDP Act s. 8(6), Rule 7), and report to CERT-In within 6 hours.</span>
         </li>
         <li>
           <span class="solution-icon">✓</span>
