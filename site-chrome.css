@@ -87,7 +87,8 @@ html.sx-lock, html.sx-lock body { overflow: hidden; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) {
-  .sx-item > a { padding: 10px 10px; }
+  .sx-menu { gap: 0; }
+  .sx-item > a { padding: 10px 8px; white-space: nowrap; }
   .sx-drop.sx-kb { min-width: 680px; }
 }
 @media (max-width: 1099px) {

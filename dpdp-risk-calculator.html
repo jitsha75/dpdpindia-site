@@ -221,6 +221,12 @@ th,td{overflow-wrap:normal!important;}td:not(:first-child),th:not(:first-child){
             <a href="knowledge-base.html">All Knowledge Base pages</a></div>
         </div>
       </li>
+      <li class="sx-item">
+        <a href="dpdp-risk-calculator.html" aria-haspopup="true">Live Tools ▾</a>
+        <div class="sx-drop">
+          <a href="dpdp-risk-calculator.html">Cyber and DPDP Risk Calculator</a>
+        </div>
+      </li>
       <li class="sx-item"><a href="blog.html">Articles</a></li>
       <li class="sx-item"><a href="cyber-fraud-hub.html" class="sx-cta">🚨 1930 Helpline</a></li>
       <li class="sx-item"><button class="sx-search" type="button" aria-label="Search the site" data-sx-search>
@@ -264,6 +270,8 @@ th,td{overflow-wrap:normal!important;}td:not(:first-child),th:not(:first-child){
       <li><a href="case-tracker.html">Case Tracker</a></li>
       <li><a href="blog.html">Articles</a></li>
       <li><a href="monthly-briefing.html">Newsletter</a></li>
+      <li><span class="sx-mm-label">Live Tools</span></li>
+      <li><a href="dpdp-risk-calculator.html">Risk Calculator</a></li>
       <li><span class="sx-mm-label">Other</span></li>
       <li><a href="for-individuals.html">For Individuals</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -307,7 +315,7 @@ th,td{overflow-wrap:normal!important;}td:not(:first-child),th:not(:first-child){
 
 <section class="band alt"><div class="in two"><div><h2>What to <em>fix first</em></h2><p class="lead">Average yearly loss avoided by moving each control to "in place". Spending more than this each year on one control needs another reason, such as a legal duty.</p><div id="gain"></div></div>
 <div><h2>Where the loss <em>comes from</em></h2><p class="lead">Share of the average yearly loss, with DPDP penalties included.</p><div id="from"></div></div></div></section>
-<section class="band"><div class="in two"><div><h2>How the signals <em>move the result</em></h2><p class="lead">When a signal rises, the related incidents become more likely in the model. Each signal is compared with the period before it. See them on the <a href="cyber-threat-map.html">threat map</a>.</p><table><thead><tr><th>Signal</th><th>Now</th><th>Before</th><th>Effect</th></tr></thead><tbody id="sig"></tbody></table><p class="small" id="sigsum"></p></div>
+<section class="band"><div class="in two"><div><h2>How the signals <em>move the result</em></h2><p class="lead">When a signal rises, the related incidents become more likely in the model. Each signal is compared with the period before it.</p><table><thead><tr><th>Signal</th><th>Now</th><th>Before</th><th>Effect</th></tr></thead><tbody id="sig"></tbody></table><p class="small" id="sigsum"></p></div>
 <div><h2>Assumptions <em>you can change</em></h2><p class="lead">No published figure exists for these. They are starting points and need your judgement.</p><div>
 <div class="sl"><label for="board">Chance the Board penalises after a breach<span id="o-board"></span></label><input type="range" id="board" min="0" max=".6" step=".01"><p>No penalty by the Data Protection Board was reported up to 3 December 2026, so this has no history behind it.</p></div>
 <div class="sl"><label for="share">Typical penalty, as a share of turnover<span id="o-share"></span></label><input type="range" id="share" min=".0005" max=".03" step=".0005"><p>Always held to the legal maximum. One penalty in twenty is about 13 times larger.</p></div>
