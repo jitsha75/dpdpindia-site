@@ -1,0 +1,22 @@
+name: Refresh threat map
+on:
+  schedule:
+    - cron: "7 0,6,12,18 * * *" # 05:37, 11:37, 17:37 and 23:37 IST
+  workflow_dispatch: # the "Run workflow" button, for a refresh before a demo
+permissions:
+  contents: write
+concurrency: threat-map
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 threat-map/collect.py
+      - run: |
+          git config user.name "threat-map"
+          git config user.email "actions@users.noreply.github.com"
+          git add threat-map/data.json
+          git diff --cached --quiet || git commit -m "Refresh threat map data"
+          git pull --rebase
+          git push
