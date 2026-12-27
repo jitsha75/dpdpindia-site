@@ -20,6 +20,11 @@
   {"from":"RU","to":"UA","when":"June 2025","text":"LAMEHUG malware asked an AI model for its commands while attacking the defence sector.","source":"MITRE ATLAS AML.CS0044","url":"https://atlas.mitre.org/studies/AML.CS0044"}
  ],
  "aiDefence": {
+    "use": {"note": "Survey figures. Each measures something different, so never add or compare them.",
+      "india": {"wide": 32, "limited": 36, "none": 32, "cost": [21.3, 23.1, 31.6], "source": "IBM, Cost of a Data Breach 2026, India", "url": "https://in.newsroom.ibm.com/India-Records-its-Highest-Average-Cost-of-a-Data-Breach-2026"},
+      "indiaTeams": {"detect": 52, "before": 42, "people": 147, "source": "ISACA State of Cybersecurity 2026, reported by Dataquest", "url": "https://www.dqindia.com/cybersecurity/india-cybersecurity-teams-ai-staffing-gaps-12671990"},
+      "wef": {"any": 77, "phishing": 52, "intrusion": 46, "behaviour": 40, "people": 804, "countries": 92, "source": "World Economic Forum, Global Cybersecurity Outlook 2026", "url": "https://www.weforum.org/publications/global-cybersecurity-outlook-2026/3-the-trends-reshaping-cybersecurity"},
+      "isc2": {"inUse": 29, "testing": 22, "people": 17332, "source": "ISC2 Cybersecurity Workforce Study 2026", "url": "https://www.isc2.org/Insights/2026/12/2026-ISC2-Cybersecurity-Workforce-Study"}},
   "network": ["AU","CA","FR","JP","KE","KR","SG","GB","US"],
   "eu": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE"],
   "own": ["IN"],
