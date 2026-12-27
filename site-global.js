@@ -86,6 +86,7 @@
     { title: 'EU AI Act & India', url: 'ai-global-regs.html', section: 'AI & Law', keywords: 'EU AI Act India global regulation' },
     // ── Tools ──
     { title: 'Cyber and DPDP Risk Calculator', url: 'dpdp-risk-calculator.html', section: 'Tools', keywords: 'risk calculator penalty loss estimate MSME micro small medium turnover cost breach live tools' },
+    { title: 'Cyber Threat Map', url: 'cyber-threat-map.html', section: 'Tools', keywords: 'threat map ransomware data leaks hacker groups software flaws AI attacks AI defence india live tools' },
     { title: 'Case Tracker', url: 'case-tracker.html', section: 'Tools', keywords: 'case tracker court judgements high court supreme court' },
     { title: 'Blog & Research Articles', url: 'blog.html', section: 'Tools', keywords: 'blog articles research publication' },
     { title: 'Weekly Briefing', url: 'weekly-briefing.html', section: 'Tools', keywords: 'weekly briefing newsletter updates DPDP IT Act' },
