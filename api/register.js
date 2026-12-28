@@ -75,6 +75,7 @@ export default async function handler(req, res) {
       });
     } catch (err) {
       console.error('register: email not sent', err);
+      await supabase.from('registration_tokens').delete().eq('token_hash', hash(token));
       return back('email_failed');
     }
     return back(signIn ? 'signin_sent' : 'sent');
