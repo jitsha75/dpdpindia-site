@@ -20,5 +20,24 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/dpdp-risk-calculator.html",
+      "destination": "/api/members?path=dpdp-risk-calculator.html"
+    },
+    {
+      "source": "/starter-kit.html",
+      "destination": "/api/members?path=starter-kit.html"
+    },
+    {
+      "source": "/starter-kit/:file",
+      "destination": "/api/members?path=starter-kit/:file"
+    }
+  ],
+  "functions": {
+    "api/members.js": {
+      "includeFiles": "api/_sealed/**"
+    }
+  }
 }

@@ -13,6 +13,9 @@ function getResend() {
 const FROM = process.env.NEWSLETTER_FROM || 'DPDPIndia.in <newsletter@mail.dpdpindia.in>';
 const SITE_URL = process.env.SITE_URL || 'https://www.dpdpindia.in';
 
+// Names come from public forms, so they must not be able to add links or markup to our emails.
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 const wrap = (bodyHtml) => `
 <div style="font-family:Georgia,'Source Serif 4',serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#2D3D4E;">
   <div style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#1B2B3A;margin-bottom:24px;">
@@ -26,7 +29,7 @@ const wrap = (bodyHtml) => `
 
 export async function sendConfirmationEmail({ to, name, confirmUrl }) {
   const resend = getResend();
-  const greeting = name ? `Hi ${name},` : 'Hi,';
+  const greeting = name ? `Hi ${escapeHtml(name)},` : 'Hi,';
   const html = wrap(`
     <p style="font-size:15px;line-height:1.6;">${greeting}</p>
     <p style="font-size:15px;line-height:1.6;">Please confirm your email to start receiving DPDPIndia.in's Monthly Intelligence Briefing — one issue a month, free, no spam.</p>
@@ -52,7 +55,7 @@ export async function sendConfirmationEmail({ to, name, confirmUrl }) {
 
 export async function sendWelcomeEmail({ to, name, unsubscribeUrl }) {
   const resend = getResend();
-  const greeting = name ? `Hi ${name},` : 'Hi,';
+  const greeting = name ? `Hi ${escapeHtml(name)},` : 'Hi,';
   const html = wrap(`
     <p style="font-size:15px;line-height:1.6;">${greeting}</p>
     <p style="font-size:15px;line-height:1.6;">You're confirmed. You'll get the Monthly Intelligence Briefing in your inbox the day each new issue goes live — DPDP Act developments, cyber crime rulings, and regulatory moves, with primary sources.</p>
@@ -71,7 +74,7 @@ export async function sendWelcomeEmail({ to, name, unsubscribeUrl }) {
 
 export async function sendIssueEmail({ to, name, issueTitle, issueUrl, issueDeck, unsubscribeUrl }) {
   const resend = getResend();
-  const greeting = name ? `Hi ${name},` : 'Hi,';
+  const greeting = name ? `Hi ${escapeHtml(name)},` : 'Hi,';
   const html = wrap(`
     <p style="font-size:15px;line-height:1.6;">${greeting}</p>
     <p style="font-size:15px;line-height:1.6;">The latest DPDPIndia.in Monthly Briefing is live:</p>
@@ -89,5 +92,29 @@ export async function sendIssueEmail({ to, name, issueTitle, issueUrl, issueDeck
     html,
   });
   if (error) throw new Error(`Resend rejected issue email: ${error.message || JSON.stringify(error)}`);
+  return data;
+}
+
+// Sent to an address that has not been confirmed yet, so it repeats nothing that was typed in the form.
+export async function sendAccessEmail({ to, url, signIn, newsletter }) {
+  const resend = getResend();
+  const html = wrap(`
+    <p style="font-size:15px;line-height:1.6;">Hello,</p>
+    <p style="font-size:15px;line-height:1.6;">${signIn
+    ? 'Use this button to sign in to the members’ tools on DPDPIndia.in.'
+    : 'Use this button to confirm your email address and finish registering for the members’ tools on DPDPIndia.in.'}</p>
+    ${newsletter ? '<p style="font-size:15px;line-height:1.6;">You also ticked the box for the Monthly Briefing. Confirming starts that subscription too. You can unsubscribe at any time.</p>' : ''}
+    <p style="margin:28px 0;">
+      <a href="${url}" style="display:inline-block;background:#1B2B3A;color:#fff;text-decoration:none;padding:12px 22px;border-radius:6px;font-family:Arial,sans-serif;font-weight:600;font-size:14px;">${signIn ? 'Sign in' : 'Confirm and continue'}</a>
+    </p>
+    <p style="font-size:13px;line-height:1.6;color:#5A5449;">The link works once and expires in 24 hours. If you did not ask for it, ignore this email. ${signIn ? 'Nobody can sign in without it.' : 'You will not be registered, and the details entered will be deleted.'}</p>
+  `);
+  const { data, error } = await resend.emails.send({
+    from: FROM,
+    to,
+    subject: signIn ? 'Your sign-in link for DPDPIndia.in' : 'Confirm your registration on DPDPIndia.in',
+    html,
+  });
+  if (error) throw new Error(`Resend rejected access email: ${error.message || JSON.stringify(error)}`);
   return data;
 }
