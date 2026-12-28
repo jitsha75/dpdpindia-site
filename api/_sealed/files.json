@@ -2,5 +2,54 @@
   "dpdp-risk-calculator.html": {
     "file": "dpdp-risk-calculator.html.sealed",
     "type": "text/html; charset=utf-8"
+  },
+  "starter-kit.html": {
+    "file": "starter-kit.html.sealed",
+    "type": "text/html; charset=utf-8"
+  },
+  "starter-kit/breach-response-plan.docx": {
+    "file": "starter-kit__breach-response-plan.docx.sealed",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "download": true
+  },
+  "starter-kit/compliance-starter-kit.zip": {
+    "file": "starter-kit__compliance-starter-kit.zip.sealed",
+    "type": "application/zip",
+    "download": true
+  },
+  "starter-kit/compliance-workbook.xlsx": {
+    "file": "starter-kit__compliance-workbook.xlsx.sealed",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "download": true
+  },
+  "starter-kit/first-ten-steps.pdf": {
+    "file": "starter-kit__first-ten-steps.pdf.sealed",
+    "type": "application/pdf",
+    "download": true
+  },
+  "starter-kit/know-your-obligations.pdf": {
+    "file": "starter-kit__know-your-obligations.pdf.sealed",
+    "type": "application/pdf",
+    "download": true
+  },
+  "starter-kit/management-briefing-note.docx": {
+    "file": "starter-kit__management-briefing-note.docx.sealed",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "download": true
+  },
+  "starter-kit/privacy-notice-and-consent-template.docx": {
+    "file": "starter-kit__privacy-notice-and-consent-template.docx.sealed",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "download": true
+  },
+  "starter-kit/rights-and-grievance-procedure.docx": {
+    "file": "starter-kit__rights-and-grievance-procedure.docx.sealed",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "download": true
+  },
+  "starter-kit/vendor-data-protection-clauses.docx": {
+    "file": "starter-kit__vendor-data-protection-clauses.docx.sealed",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "download": true
   }
 }
